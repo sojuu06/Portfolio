@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>So-Jen Renardus — Portfolio</title>
+<meta name="claude:search" content="Portfoliowebsite voor een fotograaf met een voorblad met naam en een langzaam draaiende 3D-carrousel van highlightfoto's. Daaronder een strak raster met alle foto's in gelijke blokken, een vergrootweergave per foto, een over-mij-sectie en contact. Donker, rustig ontwerp in de stijl van een fotografieportfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0f11;--bg2:#16181b;--ink:#ecebe7;--mute:#9a9a96;--line:#2a2c30;--acc:#a9d2f0;--serif:"Instrument Serif",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h2{font:400 clamp(36px,5vw,52px)/1.05 var(--serif);margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:20;background:color-mix(in srgb,var(--bg) 75%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+nav .logo{font:400 clamp(22px,3vw,28px)/1 var(--serif);text-decoration:none;white-space:nowrap}
+nav ul{display:flex;gap:clamp(14px,3vw,32px);list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;color:var(--mute);font-size:15px;padding:12px 0;transition:color .2s}
+nav ul a:hover{color:var(--ink)}
+</style>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" id="logo">So-Jen Renardus</a>
+    <ul>
+      <li><a href="#werk">Werk</a></li>
+      <li><a href="#over">Over mij</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<style>
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:96px 0 40px;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#1d2630 0%,var(--bg) 60%)}
+.hero h1{font:400 clamp(56px,9vw,124px)/.9 var(--serif);margin:0;letter-spacing:-.02em}
+.hero h1 span{display:block;font-style:italic;color:var(--acc);font-size:.55em;margin-top:.1em}
+.hero p{color:var(--mute);margin:14px 0 0;font-size:17px}
+.stage{--cw:clamp(140px,19vw,240px);width:100%;height:calc(var(--cw)*1.75);perspective:1400px;display:grid;place-items:center;margin-top:clamp(24px,5vh,56px)}
+.tilt{transform-style:preserve-3d;transform:rotateX(-6deg)}
+.ring{position:relative;width:var(--cw);aspect-ratio:4/5;transform-style:preserve-3d;animation:spinY var(--dur,48s) linear infinite}
+.ring.x{animation-name:spinX}
+.stage:hover .ring{animation-play-state:paused}
+.ring button{position:absolute;inset:0;padding:0;border:0;background:none;cursor:pointer;border-radius:6px;overflow:hidden;box-shadow:0 20px 50px #0008}
+.ring img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes spinY{to{transform:rotateY(-360deg)}}
+@keyframes spinX{to{transform:rotateX(360deg)}}
+.down{margin-top:28px;color:var(--mute);text-decoration:none;font-size:14px;padding:12px}
+.down:hover{color:var(--acc)}
+</style>
+<header class="hero" id="top">
+  <h1 id="naam">So-Jen<span>Renardus</span></h1>
+  <p id="sub">Portfolio · fotografie</p>
+  <div class="stage" id="stage"><div class="tilt"><div class="ring" id="ring"></div></div></div>
+  <a class="down" href="#werk">Bekijk al het werk ↓</a>
+</header>
+
+<style>
+#werk{padding:clamp(64px,10vw,120px) 0}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.head span{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:clamp(8px,1.2vw,16px)}
+@media(max-width:1000px){.grid{--cols:3!important}}
+@media(max-width:640px){.grid{--cols:2!important}}
+.grid button{display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;background:var(--bg2);cursor:zoom-in;overflow:hidden;border-radius:4px;position:relative}
+.grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease,opacity .3s}
+.grid button:hover img{transform:scale(1.04)}
+.grid button span{position:absolute;inset:auto 0 0;padding:28px 12px 10px;text-align:left;font-size:13px;color:#fff;background:linear-gradient(transparent,#000a);opacity:0;transition:opacity .3s}
+.grid button:hover span,.grid button:focus-visible span{opacity:1}
+.note{color:var(--mute);font-size:13px;margin-top:18px}
+</style>
+<section id="werk">
+  <div class="wrap">
+    <div class="head"><h2>Al het werk</h2><span id="count"></span></div>
+    <div class="grid" id="grid"></div>
+    <p class="note" id="demoNote" hidden>Voorbeeldfoto's — vervang ze door je eigen werk.</p>
+  </div>
+</section>
+
+<style>
+#over{padding:clamp(64px,10vw,120px) 0;background:var(--bg2);border-block:1px solid var(--line)}
+#over .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,80px);align-items:center}
+#over img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;display:block}
+#over p{font-size:17px;max-width:60ch;color:#cfcdc8}
+#over h2{margin-bottom:20px}
+@media(max-width:760px){#over .wrap{grid-template-columns:1fr}#over img{max-width:360px}}
+</style>
+<section id="over">
+  <div class="wrap">
+    <img id="portret" alt="Portret">
+    <div>
+      <h2>Over mij</h2>
+      <div id="overTekst"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#contact{padding:clamp(64px,10vw,120px) 0 48px;text-align:center}
+#contact h2{font-size:clamp(44px,7vw,80px)}
+#contact .mail{display:inline-block;margin-top:20px;font:400 clamp(22px,3vw,32px)/1.2 var(--serif);color:var(--acc);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px}
+.links{display:flex;justify-content:center;gap:24px;margin-top:28px;flex-wrap:wrap}
+.links a{color:var(--mute);text-decoration:none;padding:10px}
+.links a:hover{color:var(--ink)}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:48px 16px 32px;border-top:1px solid var(--line);margin-top:72px}
+</style>
+<section id="contact">
+  <div class="wrap">
+    <h2>Laten we iets maken</h2>
+    <a class="mail" id="mail" href="#"></a>
+    <div class="links" id="links"></div>
+  </div>
+  <footer id="foot"></footer>
+</section>
+
+<style>
+.lb{position:fixed;inset:0;z-index:50;background:#000e;display:none;align-items:center;justify-content:center;padding:56px 64px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:2px}
+.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid #fff3;background:#0006;color:#fff;font-size:22px;cursor:pointer}
+.lb button:hover{border-color:var(--acc);color:var(--acc)}
+.lb .x{top:12px;right:12px}.lb .p{left:10px;top:50%;translate:0 -50%}.lb .n{right:10px;top:50%;translate:0 -50%}
+.lb figcaption{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#ccc;font-size:14px}
+@media(max-width:600px){.lb{padding:64px 8px}.lb .p,.lb .n{top:auto;bottom:8px;translate:none}}
+</style>
+<figure class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto vergroot">
+  <img id="lbImg" alt="">
+  <figcaption id="lbCap"></figcaption>
+  <button class="x" id="lbX" aria-label="Sluiten">×</button>
+  <button class="p" id="lbP" aria-label="Vorige foto">‹</button>
+  <button class="n" id="lbN" aria-label="Volgende foto">›</button>
+</figure>
+
+<script>
+{
+/* ============================================================
+   Deze pagina leest twee bestanden:
+   - fotos.json         → al je foto's (titel, highlight)
+   - instellingen.json  → naam, teksten, kolommen, carrousel
+   Beide pas je aan via Pages CMS (app.pagescms.org).
+   Hieronder hoef je niets te veranderen.
+   ============================================================ */
+const STANDAARD = {
+  naam: "So-Jen Renardus", ondertitel: "Portfolio · fotografie", kolommen: 4, draaitijd: 48, as: "y",
+  portret: "", over: "", email: "", instagram: "", vsco: ""
+};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = p => String(p || "").replace(/^\//, "");   // werkt ook op github.io/<repo>/
+const RATIOS = ["3/2","2/3","4/5","16/9","2/3","3/2","4/5","1/1"];
+const PAL = [
+  ["#f6b27a","#c9566e","#3a2547","#1a1226"],["#9fd0ee","#e9d9c4","#5d7a6a","#2c3d36"],
+  ["#1b2a4a","#4a6fa5","#16223a","#0b1222"],["#f2d7a6","#d98f5c","#7a4a3a","#3b2420"],
+  ["#c9d6df","#8aa1b1","#4b5d6b","#263038"],["#ffd59e","#f08a5d","#6a2c70","#2e1437"],
+  ["#d7e8d1","#9cc5a1","#49796b","#1f3b33"],["#2d1e3e","#a35d8a","#3d2552","#1b1028"]
+];
+function fake(i, ratio) {
+  const [a, b] = ratio.split("/").map(Number), W = 900, H = Math.round(W * b / a);
+  const p = PAL[i % PAL.length], s = ((i * 37) % 100) / 100;
+  const h1 = `M0 ${H*.68} Q${W*.3} ${H*(.5+s*.12)} ${W*.6} ${H*.66} T${W} ${H*.6} V${H} H0Z`;
+  const h2 = `M0 ${H*.8} Q${W*.4} ${H*(.7+s*.08)} ${W*.75} ${H*.82} T${W} ${H*.76} V${H} H0Z`;
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${W} ${H}'><defs><linearGradient id='g' x2='0' y2='1'><stop offset='0' stop-color='${p[0]}'/><stop offset='1' stop-color='${p[1]}'/></linearGradient></defs><rect width='100%' height='100%' fill='url(#g)'/><circle cx='${W*(.2+s*.6)}' cy='${H*.42}' r='${Math.min(W,H)*.09}' fill='#fff' opacity='.6'/><path d='${h1}' fill='${p[2]}'/><path d='${h2}' fill='${p[3]}'/></svg>`;
+  return "data:image/svg+xml," + encodeURIComponent(svg);
+}
+const laad = f => fetch(f, {cache: "no-store"}).then(r => r.ok ? r.json() : null).catch(() => null);
+
+let PHOTOS = [], cur = 0;
+
+function render(cfg, data) {
+  const C = {...STANDAARD, ...(cfg || {})};
+  PHOTOS = (data?.fotos || []).filter(f => f && (f.foto || f.titel));
+  let demo = false;
+  PHOTOS.forEach((f, i) => { f.url = f.foto ? pad(f.foto) : (demo = true, fake(i, RATIOS[i % RATIOS.length])); });
+  $("demoNote").hidden = !demo;
+
+  /* Naam en teksten */
+  const naam = String(C.naam).trim(), k = naam.lastIndexOf(" ");
+  $("naam").innerHTML = k > 0 ? `${esc(naam.slice(0, k))}<span>${esc(naam.slice(k + 1))}</span>` : esc(naam);
+  $("logo").textContent = naam;
+  document.title = naam + " — Portfolio";
+  $("sub").textContent = C.ondertitel;
+  $("overTekst").innerHTML = String(C.over).split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join("");
+  $("portret").src = C.portret ? pad(C.portret) : fake(5, "4/5");
+  $("portret").alt = "Portret van " + naam;
+  $("mail").textContent = C.email; $("mail").href = "mailto:" + C.email; $("mail").hidden = !C.email;
+  $("links").innerHTML = [["VSCO", C.vsco], ["Instagram", C.instagram]]
+    .filter(l => l[1]).map(([t, u]) => `<a href="${esc(u)}">${t}</a>`).join("");
+  $("foot").textContent = `© ${new Date().getFullYear()} ${naam} · Alle foto's zijn auteursrechtelijk beschermd`;
+
+  /* Raster */
+  const grid = $("grid");
+  grid.style.setProperty("--cols", C.kolommen || 4);
+  grid.innerHTML = PHOTOS.map((f, i) =>
+    `<button data-i="${i}" aria-label="Open ${esc(f.titel)}"><img src="${esc(f.url)}" alt="${esc(f.titel)}" loading="lazy"><span>${esc(f.titel)}</span></button>`).join("");
+  $("count").textContent = PHOTOS.length + (PHOTOS.length === 1 ? " foto" : " foto's");
+
+  /* Carrousel */
+  const ring = $("ring"), axisX = C.as === "x";
+  let hl = PHOTOS.map((f, i) => ({...f, i})).filter(f => f.highlight);
+  if (hl.length < 3) hl = PHOTOS.map((f, i) => ({...f, i})).slice(0, 8);
+  ring.classList.toggle("x", axisX);
+  ring.style.setProperty("--dur", (C.draaitijd || 48) + "s");
+  ring.innerHTML = hl.map(f => `<button data-i="${f.i}" aria-label="Open ${esc(f.titel)}"><img src="${esc(f.url)}" alt="${esc(f.titel)}"></button>`).join("");
+  const layout = () => {
+    const n = hl.length; if (!n) return;
+    const step = 360 / n, size = axisX ? ring.offsetHeight : ring.offsetWidth;
+    const r = Math.round((size / 2) / Math.tan(Math.PI / Math.max(n, 3)) + size * .18);
+    [...ring.children].forEach((el, k) => el.style.transform =
+      `${axisX ? "rotateX" : "rotateY"}(${axisX ? -k*step : k*step}deg) translateZ(${r}px)`);
+    $("stage").style.perspective = (r * 3.2) + "px";
+  };
+  const ro = new ResizeObserver(layout); ro.observe(ring);
+}
+
+/* Vergroten */
+const show = i => { cur = (i + PHOTOS.length) % PHOTOS.length; const f = PHOTOS[cur];
+  $("lbImg").src = f.url; $("lbImg").alt = f.titel || ""; $("lbCap").textContent = f.titel || ""; };
+const open = i => { show(i); $("lb").classList.add("open"); document.body.style.overflow = "hidden"; $("lbX").focus(); };
+const close = () => { $("lb").classList.remove("open"); document.body.style.overflow = ""; };
+document.addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) open(+b.dataset.i); });
+$("lbX").onclick = close; $("lbP").onclick = () => show(cur - 1); $("lbN").onclick = () => show(cur + 1);
+$("lb").addEventListener("click", e => { if (e.target.id === "lb") close(); });
+document.addEventListener("keydown", e => {
+  if (!$("lb").classList.contains("open")) return;
+  if (e.key === "Escape") close(); if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1);
+});
+
+Promise.all([laad("instellingen.json"), laad("fotos.json")]).then(([c, d]) => render(c, d));
+}
+</script>
+</body>
+</html>
