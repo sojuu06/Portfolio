@@ -1,0 +1,4 @@
+Contact: mailto:sojenrenardus@gmail.com
+Expires: 2027-12-16T23:00:00.000Z
+Preferred-Languages: nl, en
+Canonical: https://sojuu06.github.io/Portfolio/.well-known/security.txt

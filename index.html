@@ -4,9 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>So-Jen Renardus — Portfolio</title>
-<meta name="claude:search" content="Tweetalig (Nederlands/Engels) fotografieportfolio met een voorblad waarop een 3D-carrousel van highlights draait die je zelf kunt slepen, en een achtergrondgloed die meekleurt met de foto vooraan. Daaronder series, video's die je op de pagina afspeelt, een filterbaar raster met alle foto's, een vergrootweergave met camera-instellingen, over mij en contact. Donker ontwerp met filmkorrel.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Portfolio met twee kanten: fotografie en cybersecurity. Tweetalig (Nederlands/Engels) fotografieportfolio met een voorblad waarop een 3D-carrousel van highlights draait die je zelf kunt slepen, en een achtergrondgloed die meekleurt met de foto vooraan. Daaronder series, video's die je op de pagina afspeelt, een filterbaar raster met alle foto's, een vergrootweergave met camera-instellingen, over mij en contact. Donker ontwerp met filmkorrel.">
+<link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2")}
+</style>
 <style>
 @property --glow{syntax:'<color>';inherits:true;initial-value:#1d2630}
 :root{color-scheme:dark;--bg:#0e0f11;--bg2:#ffffff08;--ink:#ecebe7;--mute:#9a9a96;--line:#2a2c30;--acc:#a9d2f0;--serif:"Instrument Serif",Georgia,serif;--glow:#1d2630;transition:--glow 1.4s ease}
@@ -21,10 +30,53 @@ h2{font:400 clamp(36px,5vw,52px)/1.05 var(--serif);margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+html[data-mode=foto] [data-world=sec],html[data-mode=sec] [data-world=foto]{display:none!important}
+html[data-mode=sec]{--bg:#07090b;--glow:#0c1820!important;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+html[data-mode=sec] body{font-family:Inter,system-ui,sans-serif}
+html[data-mode=sec] h2{font:500 clamp(30px,4.2vw,44px)/1.1 var(--mono);letter-spacing:-.02em}
+html[data-mode=sec] nav .logo{font-family:var(--mono);font-size:clamp(16px,2vw,20px)}
+/* ---------- overgang foto <-> security ---------- */
+#tx{position:fixed;inset:0;z-index:200;pointer-events:none;display:none}
+#tx.on{display:block;pointer-events:all}
+#tx .dec{position:absolute;inset:0;background:#07090b;display:grid;place-items:center;clip-path:circle(0 at var(--x) var(--y))}
+#tx .dec::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#a9d2f00a 0 1px,transparent 1px 3px)}
+#tx .dec::after{content:"";position:absolute;left:0;right:0;height:120px;top:-120px;background:linear-gradient(#a9d2f000,#a9d2f022,#a9d2f000)}
+#tx.sec .dec{animation:txIn .6s cubic-bezier(.7,0,.3,1) forwards, txOut .45s cubic-bezier(.6,0,.4,1) 1.25s forwards}
+#tx.sec .dec::after{animation:scan 1.1s linear .25s}
+#tx .code{position:relative;text-align:center;font:500 clamp(28px,6vw,64px)/1.1 "JetBrains Mono",ui-monospace,monospace;color:#ecebe7;letter-spacing:-.02em}
+#tx .code small{display:block;margin-top:18px;font-size:clamp(12px,1.4vw,14px);color:#a9d2f0;letter-spacing:.02em}
+#tx .code small i{display:inline-block;width:.6em;height:1.1em;vertical-align:-.2em;background:#a9d2f0;animation:blink .8s steps(1) infinite}
+@keyframes txIn{to{clip-path:circle(150% at var(--x) var(--y))}}
+@keyframes txOut{0%{clip-path:inset(0 0 0 0);filter:none}30%{filter:hue-rotate(40deg) saturate(2)}100%{clip-path:inset(0 0 100% 0)}}
+@keyframes scan{to{top:100%}}
+#tx .bl{position:absolute;left:0;right:0;height:50.5%;background:#0e0f11;transform:translateY(-101%)}
+#tx .bl.b{bottom:0;transform:translateY(101%)}
+#tx .bl::after{content:"";position:absolute;left:0;right:0;height:1px;background:#ffffff30}
+#tx .bl.t::after{bottom:0}#tx .bl.b::after{top:0}
+#tx .fl{position:absolute;inset:0;background:#fff;opacity:0}
+#tx .vf{position:absolute;inset:28px;opacity:0;display:grid;place-items:center}
+#tx .vf::before{content:"";position:absolute;inset:0;background:
+ linear-gradient(#ecebe7,#ecebe7) 0 0/26px 1px,linear-gradient(#ecebe7,#ecebe7) 0 0/1px 26px,
+ linear-gradient(#ecebe7,#ecebe7) 100% 0/26px 1px,linear-gradient(#ecebe7,#ecebe7) 100% 0/1px 26px,
+ linear-gradient(#ecebe7,#ecebe7) 0 100%/26px 1px,linear-gradient(#ecebe7,#ecebe7) 0 100%/1px 26px,
+ linear-gradient(#ecebe7,#ecebe7) 100% 100%/26px 1px,linear-gradient(#ecebe7,#ecebe7) 100% 100%/1px 26px;background-repeat:no-repeat}
+#tx .vf span{font:italic 400 clamp(34px,7vw,80px)/1 var(--serif);color:#ecebe7}
+#tx.foto .vf{animation:vf 1.5s ease forwards}
+#tx.foto .bl.t{animation:shT 1.5s cubic-bezier(.7,0,.2,1) forwards}
+#tx.foto .bl.b{animation:shB 1.5s cubic-bezier(.7,0,.2,1) forwards}
+#tx.foto .fl{animation:flash 1.5s ease forwards}
+@keyframes shT{0%{transform:translateY(-101%)}28%,52%{transform:none}100%{transform:translateY(-101%)}}
+@keyframes shB{0%{transform:translateY(101%)}28%,52%{transform:none}100%{transform:translateY(101%)}}
+@keyframes flash{0%,27%{opacity:0}30%{opacity:.75}48%{opacity:0}}
+@keyframes vf{0%,30%{opacity:0;transform:scale(1.04)}40%,62%{opacity:1;transform:none}80%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#tx{display:none!important}}
+body.switch{animation:sw .45s ease}
+@keyframes sw{0%{opacity:1;filter:none}40%{opacity:0;filter:blur(6px)}100%{opacity:1;filter:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div id="tx" aria-hidden="true"></div>
 
 <style>
 nav{position:fixed;inset:0 0 auto;z-index:20;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
@@ -32,12 +84,18 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 nav .logo{font:400 clamp(20px,3vw,28px)/1 var(--serif);text-decoration:none;white-space:nowrap}
 nav ul{display:flex;gap:clamp(12px,2.6vw,32px);list-style:none;margin:0;padding:0}
 nav ul{align-items:center}
+.mode{display:inline-flex;padding:3px;gap:2px;border:1px solid var(--line);border-radius:99px;background:transparent;cursor:pointer;font:500 13px Inter,sans-serif;min-height:36px;align-items:center}
+.mode span{padding:5px 10px;border-radius:99px;color:var(--mute);transition:background .3s,color .3s}
+html[data-mode=foto] .mode [data-m=foto],html[data-mode=sec] .mode [data-m=sec]{background:var(--acc);color:#0e0f11}
+html[data-mode=sec] .mode [data-m=sec]{font-family:var(--mono)}
 .lang{font:500 13px Inter,sans-serif;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:99px;padding:7px 11px;min-height:36px;cursor:pointer;white-space:nowrap}
 .lang:hover{border-color:var(--mute)}
 html[lang=nl] .lang [data-l=nl],html[lang=en] .lang [data-l=en]{color:var(--ink);font-weight:600}
 nav ul a{text-decoration:none;color:var(--mute);font-size:15px;padding:12px 0;transition:color .2s}
 nav ul a:hover{color:var(--ink)}
-@media(max-width:560px){nav .logo{font-size:16px}nav ul{gap:10px}nav ul a{font-size:12.5px}.lang{padding:5px 8px;font-size:11.5px;min-height:30px}}
+@media(max-width:860px){nav li:has(a[href="#site"]),nav li:has(a[href="#over"]){display:none}}
+@media(max-width:700px){nav li[data-world]{display:none!important}}
+@media(max-width:560px){.mode{font-size:11.5px;min-height:30px}.mode span{padding:4px 8px}nav .logo{font-size:16px}nav ul{gap:10px}nav ul a{font-size:12.5px}.lang{padding:5px 8px;font-size:11.5px;min-height:30px}}
 @media(max-width:560px){nav li:has(a[href="#contact"]){display:none}}
 @media(max-width:400px){nav li:has(a[href="#series"]){display:none}}
 </style>
@@ -45,11 +103,16 @@ nav ul a:hover{color:var(--ink)}
   <div class="wrap">
     <a class="logo" href="#top" id="logo">So-Jen Renardus</a>
     <ul>
-      <li><a href="#series" data-t="series">Series</a></li>
-      <li><a href="#video" data-t="video">Video</a></li>
-      <li><a href="#werk" data-t="work">Werk</a></li>
-      <li><a href="#over" data-t="about">Over mij</a></li>
+      <li data-world="foto"><a href="#series" data-t="series">Series</a></li>
+      <li data-world="foto"><a href="#video" data-t="video">Video</a></li>
+      <li data-world="foto"><a href="#werk" data-t="work">Werk</a></li>
+      <li data-world="foto"><a href="#over" data-t="about">Over mij</a></li>
+      <li data-world="sec"><a href="#projecten" data-t="sProjects">Projecten</a></li>
+      <li data-world="sec"><a href="#skills" data-t="sSkills">Skills</a></li>
+      <li data-world="sec"><a href="#tools" data-t="sTools">Tools</a></li>
+      <li data-world="sec"><a href="#site" data-t="sSite">Deze site</a></li>
       <li><a href="#contact" data-t="contact">Contact</a></li>
+      <li><button class="mode" id="mode" type="button"><span data-m="foto" data-t="mFoto">Foto</span><span data-m="sec">Security</span></button></li>
       <li><button class="lang" id="lang" type="button"><span data-l="nl">NL</span> / <span data-l="en">EN</span></button></li>
     </ul>
   </div>
@@ -74,7 +137,7 @@ nav ul a:hover{color:var(--ink)}
 .down:hover{color:var(--acc)}
 .hint{position:relative;z-index:2;color:var(--mute);font-size:12px;margin-top:clamp(36px,6vh,64px);opacity:0;animation:fade 1s 2s forwards}
 </style>
-<header class="hero" id="top">
+<header class="hero" id="top" data-world="foto">
   <h1 id="naam" aria-label="So-Jen Renardus"></h1>
   <p id="sub">Portfolio · fotografie</p>
   <div class="stage" id="stage"><div class="tilt"><div class="ring" id="ring"></div></div></div>
@@ -96,7 +159,143 @@ nav ul a:hover{color:var(--ink)}
 .scard b{display:block;font:400 30px/1 var(--serif)}
 .scard small{color:#ccc;font-size:13px}
 </style>
-<section id="series">
+
+<style>
+.shero{min-height:100svh;display:grid;align-content:center;padding:110px 0 60px}
+.shero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.shero h1{font:700 clamp(40px,6.5vw,84px)/.95 var(--mono);letter-spacing:-.04em;margin:0}
+.shero h1 span{display:block;color:var(--acc);font-weight:400}
+.shero .lead{color:#cfd6db;font-size:17px;max-width:46ch;margin:22px 0 0}
+.shero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tag{font:500 12.5px var(--mono);color:var(--acc);border:1px solid #a9d2f033;background:#a9d2f00d;border-radius:4px;padding:5px 9px}
+.term{background:#0b0f12;border:1px solid #1f2a31;border-radius:10px;box-shadow:0 30px 80px #000a;overflow:hidden;font:14px/1.75 var(--mono)}
+.term .bar{display:flex;gap:7px;align-items:center;padding:11px 14px;border-bottom:1px solid #1f2a31;background:#0e1418}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:#2a363e}
+.term .bar b{margin-left:8px;font-weight:400;color:#6f7f89;font-size:12px}
+.term pre{margin:0;padding:18px 20px 22px;min-height:300px;white-space:pre-wrap;color:#d8e1e6}
+.term .p{color:var(--acc)}.term .d{color:#6f7f89}
+.caret{display:inline-block;width:9px;height:1.1em;background:var(--acc);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(max-width:860px){.shero .wrap{grid-template-columns:1fr}.term pre{min-height:0;font-size:13px}}
+.ssec{padding:clamp(64px,9vw,110px) 0 0}
+.ssec .kick{font:500 13px var(--mono);color:var(--acc);margin:0 0 10px}
+.demo{display:inline-block;font:500 11.5px var(--mono);color:#e8c98a;border:1px dashed #e8c98a66;border-radius:4px;padding:3px 7px;margin-left:8px;vertical-align:middle}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(10px,1.4vw,18px)}
+.pcard{border:1px solid #1f2a31;background:#0b0f12;border-radius:8px;padding:clamp(18px,2.4vw,26px);display:flex;flex-direction:column;gap:12px}
+.pcard h3{font:500 21px/1.25 var(--mono);margin:0;letter-spacing:-.01em;overflow-wrap:break-word}
+@media(max-width:600px){.pcard h3{font-size:18px;hyphens:auto;overflow-wrap:anywhere}.shero h1{font-size:clamp(40px,13vw,60px)}}
+.pcard p{margin:0;color:#c3ccd1;font-size:15.5px}
+.pcard ul{margin:0;padding-left:18px;color:#9fb0b9;font-size:14.5px}
+.pcard .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.pcard.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+@media(max-width:860px){.pcard.big{grid-template-columns:1fr}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:500 12.5px var(--mono);color:#c3ccd1}
+.flow span{border:1px solid #1f2a31;border-radius:4px;padding:6px 9px;background:#0e1418}
+.flow i{color:var(--acc);font-style:normal}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat div{border:1px solid #1f2a31;border-radius:6px;padding:14px;background:#0e1418}
+.stat b{display:block;font:700 34px/1 var(--mono);color:var(--acc)}
+.stat small{color:#9fb0b9;font-size:13px}
+.sgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(10px,1.4vw,18px)}
+.sgroups h3{font:500 15px var(--mono);color:#9fb0b9;margin:0 0 12px}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}
+.chips2 span{font-size:14px;border:1px solid #1f2a31;border-radius:99px;padding:7px 13px;background:#0b0f12}
+.certs{display:grid;gap:8px;margin-top:28px}
+.cert{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid #1f2a31;padding:14px 0}
+.cert b{font-weight:500}.cert small{font:500 12.5px var(--mono);color:var(--mute)}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(14px,2.4vw,28px);align-items:start}
+@media(max-width:860px){.tool{grid-template-columns:1fr}}
+.drop{display:grid;place-items:center;text-align:center;gap:10px;min-height:260px;border:1.5px dashed #2a3a44;border-radius:10px;padding:24px;cursor:pointer;background:#0b0f12;transition:border-color .2s,background .2s}
+.drop:hover,.drop.over{border-color:var(--acc);background:#0e161b}
+.drop b{font:500 17px var(--mono)}.drop small{color:var(--mute)}
+.drop img{max-width:100%;max-height:220px;border-radius:6px;display:block}
+.out{border:1px solid #1f2a31;border-radius:10px;background:#0b0f12;padding:18px 20px;font:14px/1.6 var(--mono);min-height:260px}
+.out table{width:100%;border-collapse:collapse}
+.out td{padding:7px 0;border-bottom:1px solid #161f25;vertical-align:top}
+.out td:first-child{color:#6f7f89;width:38%;padding-right:12px}
+.warn{display:flex;gap:10px;align-items:flex-start;border:1px solid #e88a8a55;background:#e88a8a12;color:#f1b4b4;border-radius:6px;padding:10px 12px;margin:0 0 14px;font-size:13.5px}
+.ok{border-color:#8ae8b055;background:#8ae8b012;color:#b4f1cc}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 14px var(--mono);color:#07090b;background:var(--acc);border:0;border-radius:6px;padding:12px 16px;min-height:44px;cursor:pointer;text-decoration:none;margin-top:14px}
+.btn[disabled]{opacity:.4;cursor:default}
+.dropwrap{display:grid;gap:10px}
+.reset{justify-self:start;margin:0}
+.whyh{font:500 20px var(--mono);margin:clamp(36px,5vw,56px) 0 16px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:clamp(10px,1.4vw,16px)}
+.why div{border:1px solid #1f2a31;border-radius:8px;background:#0b0f12;padding:18px}
+.why b{display:block;font:500 15px var(--mono);color:var(--acc);margin-bottom:6px}
+.why p{margin:0;color:#c3ccd1;font-size:15px}
+.why .tip{grid-column:1/-1;border-color:#a9d2f033;background:#a9d2f00a}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid #2a3a44}
+.checks{display:grid;gap:0}
+.check{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:start;border-top:1px solid #1f2a31;padding:16px 0}
+.check i{font:700 15px var(--mono);font-style:normal;color:#8ae8b0}
+.check.todo i{color:#e8c98a}
+.check b{display:block;font-weight:500}
+.check small{color:#9fb0b9;font-size:14px}
+.check em{font:500 12px var(--mono);font-style:normal;color:var(--mute);white-space:nowrap}
+.slinks{display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:22px}
+.slinks .trow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+html[data-mode=sec] #contact .mail{font-family:var(--mono);font-size:clamp(18px,2.4vw,24px)}
+</style>
+<header class="shero" id="stop" data-world="sec">
+  <div class="wrap">
+    <div>
+      <h1 id="sName">So-Jen<span>Renardus</span></h1>
+      <p class="lead" id="sLead"></p>
+      <div class="meta" id="sMeta"></div>
+    </div>
+    <div class="term" aria-label="Terminal">
+      <div class="bar"><i></i><i></i><i></i><b>~/so-jen — zsh</b></div>
+      <pre id="termOut" aria-live="off"></pre>
+    </div>
+  </div>
+</header>
+
+<section class="ssec" id="projecten" data-world="sec">
+  <div class="wrap">
+    <p class="kick">01 /</p>
+    <div class="head"><h2 data-t="sProjects">Projecten</h2><span data-t="sProjSub">Wat ik gebouwd en onderzocht heb</span></div>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
+</section>
+
+<section class="ssec" id="skills" data-world="sec">
+  <div class="wrap">
+    <p class="kick">02 /</p>
+    <div class="head"><h2 data-t="sSkills">Skills</h2></div>
+    <div class="sgroups" id="sgroups"></div>
+  </div>
+</section>
+
+<section class="ssec" id="tools" data-world="sec">
+  <div class="wrap">
+    <p class="kick">03 /</p>
+    <div class="head"><h2 data-t="exTitle">Wat verraadt jouw foto?</h2><span data-t="exSub">Fotografie × privacy</span></div>
+    <p style="color:#c3ccd1;max-width:62ch;margin:-8px 0 26px" data-t="exIntro">Elke foto bevat verborgen gegevens: je camera, het tijdstip en vaak je exacte locatie. Sleep een foto hierheen en zie wat er allemaal in zit. Alles gebeurt in je eigen browser; er wordt niets geüpload.</p>
+    <div class="tool">
+      <div class="dropwrap">
+      <label class="drop" id="drop" for="exFile">
+        <input type="file" id="exFile" accept="image/jpeg,image/png,image/heic,image/webp,image/tiff" hidden>
+        <div id="dropIn"></div>
+      </label>
+      <button class="btn ghost reset" id="exReset" type="button" hidden data-t="exReset">✕ Foto verwijderen</button>
+      </div>
+      <div class="out" id="exOut"><span style="color:#6f7f89" data-t="exWait">De gegevens verschijnen hier.</span></div>
+    </div>
+    <h3 class="whyh" data-t="whyH">Waarom is dit belangrijk?</h3>
+    <div class="why" id="why"></div>
+  </div>
+</section>
+
+<section class="ssec" id="site" data-world="sec">
+  <div class="wrap">
+    <p class="kick">04 /</p>
+    <div class="head"><h2 data-t="siteTitle">Hoe deze site beveiligd is</h2><span data-t="siteSub">Wat ik zelf toepas</span></div>
+    <div class="checks" id="checks"></div>
+  </div>
+</section>
+
+<section id="series" data-world="foto">
   <div class="wrap">
     <div class="head"><h2 data-t="series">Series</h2><span data-t="stories">Verhalen in beelden</span></div>
     <div class="sgrid" id="sgrid"></div>
@@ -125,7 +324,7 @@ nav ul a:hover{color:var(--ink)}
 .vm .vyt:hover{color:var(--acc)}
 .vm button:hover{border-color:var(--acc);color:var(--acc)}
 </style>
-<section id="video" hidden>
+<section id="video" data-world="foto" hidden>
   <div class="wrap">
     <div class="head"><h2 data-t="video">Video</h2><span data-t="films">Bewegend beeld</span></div>
     <div class="vgrid" id="vgrid"></div>
@@ -154,7 +353,7 @@ nav ul a:hover{color:var(--ink)}
 .grid button:hover span,.grid button:focus-visible span{opacity:1}
 .note{color:var(--mute);font-size:13px;margin-top:18px}
 </style>
-<section id="werk">
+<section id="werk" data-world="foto">
   <div class="wrap">
     <div class="head"><h2 data-t="allWork">Al het werk</h2><span id="count"></span></div>
     <div class="chips" id="chips" role="group" aria-label="Filter op categorie"></div>
@@ -171,7 +370,7 @@ nav ul a:hover{color:var(--ink)}
 #over h2{margin-bottom:20px}
 @media(max-width:760px){#over .wrap{grid-template-columns:1fr}#over img{max-width:360px}}
 </style>
-<section id="over">
+<section id="over" data-world="foto">
   <div class="wrap">
     <img id="portret" alt="Portret" class="rv">
     <div class="rv">
@@ -192,9 +391,11 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:48px 16px 32px
 </style>
 <section id="contact">
   <div class="wrap rv">
-    <h2 data-t="cta">Laten we iets maken</h2>
+    <h2 data-t="cta" data-world="foto">Laten we iets maken</h2>
+    <h2 data-t="contactH" data-world="sec">Contact</h2>
     <a class="mail" id="mail" href="#"></a>
-    <div class="links" id="links"></div>
+    <div class="links" id="links" data-world="foto"></div>
+    <div class="slinks" data-world="sec" id="slinks"></div>
   </div>
   <footer id="foot"></footer>
 </section>
@@ -244,6 +445,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:48px 16px 32px
 </figure>
 
 
+<script src="js/exifr-7.1.3.min.js" integrity="sha384-KrOocIA+lZcNUz2MDavnT/FuX+CbTREJihUi0bp8QUSwhE2AkGTNpv2b7yMbBkx5" crossorigin="anonymous" defer></script>
 <script>
 {
 /* ============================================================
@@ -268,11 +470,249 @@ const laad = f => fetch(f, {cache:"no-store"}).then(r => r.ok ? r.json() : null)
 
 let C = STANDAARD, PHOTOS = [], SERIES = [], VIDEOS = [], filter = "Alles";
 
+/* ---------- Modus: Fotografie / Security ---------- */
+let mode = (() => { try { const v = localStorage.getItem("modus"); if (v === "sec" || v === "foto") return v; } catch (e) {} return location.hash === "#security" ? "sec" : "foto"; })();
+document.documentElement.dataset.mode = mode;
+
+const SEC = {
+  nl: {
+    lead: "Vierdejaars HBO-ICT Cybersecurity aan De Haagse Hogeschool, met als specialisatie Information Security Governance.",
+    meta: ["HBO-ICT · Cybersecurity", "Specialisatie ISG", "Gouda, NL"],
+    term: [["whoami", "So-Jen Renardus"], ["cat rol.txt", "cybersecurity student · HBO-ICT · De Haagse Hogeschool"], ["ls focus/", "governance/  risicoanalyse/  iso-27002/  privacy/"], ["cat hobby.txt", "fotografie & film → zie de andere kant van deze site"]],
+    projects: [
+      {big: true, tag: "Afstudeeropdracht · 2026", title: "Informatiebeveiligingsanalyse voor een ROC",
+       text: "Een volledige analyse van de ICT-infrastructuur en -organisatie van een mbo-instelling, met een adviesrapport voor het management. Op basis van interviews, documentonderzoek en observaties heb ik de risico's in kaart gebracht en per bevinding een onderbouwd advies geschreven.",
+       list: ["14 adviezen, elk gekoppeld aan een ISO/IEC 27002:2022-control", "Thema's: toegangsbeheer, bedrijfscontinuïteit, incidentmelding, wijzigingsbeheer, dataclassificatie en fysieke beveiliging", "Maatregelen daarna zelf als pilot ingevoerd"],
+       flow: ["Bevinding", "Risico", "Aanbeveling", "Voor- en nadelen", "Resultaat", "Onderbouwing"],
+       stats: [["14", "adviezen"], ["27002", "ISO-norm"], ["9+", "thema's"]],
+       tags: ["ISO/IEC 27002:2022", "Risicoanalyse", "Interviews", "Adviesrapport"]},
+      {tag: "Praktijkopdracht · Rotterdam", title: "Phishing-test en mystery guest bij een woonorganisatie voor ouderen",
+       text: "Voor een organisatie die woningen voor ouderen regelt heb ik getest hoe weerbaar medewerkers zijn tegen social engineering, zowel digitaal als fysiek.",
+       list: ["Realistische phishingcampagne opgezet en uitgevoerd met GoPhish", "Drie medewerkers trapten in de nepmail; de uitkomsten vertaald naar gerichte awareness", "Als mystery guest binnengekomen met social-engineeringtechnieken om de fysieke beveiliging te testen"],
+       tags: ["GoPhish", "Phishingsimulatie", "Social engineering", "Fysieke beveiliging"]},
+      {tag: "Adviesopdracht", title: "Risicoanalyse en securityadvies voor een bedrijf",
+       text: "Een brede kijk op de informatiebeveiliging van een organisatie, met een risicomatrix en concrete adviezen voor het management.",
+       list: ["Risicomatrix opgesteld om risico's te prioriteren", "Adviezen over bedrijfscontinuïteit, risicomanagement en algemene security", "Processen en afhankelijkheden in diagrammen uitgewerkt"],
+       tags: ["Risicomatrix", "BCM", "Risicomanagement", "Diagrammen"]},
+      {tag: "Proof of concept · 2026", title: "Risicomatrix-tool",
+       text: "Tijdens mijn stage gebouwd om risico's uit de analyse te scoren op kans en impact, zodat het management in één oogopslag ziet waar het eerst moet ingrijpen.",
+       list: ["Kans × impact-scoring", "Prioritering van maatregelen"], tags: ["Risicomanagement", "Tooling"]},
+      {tag: "Persoonlijk · 2026", title: "Deze portfoliosite",
+       text: "Statische site zonder database, cookies of tracking. Alle foto's worden automatisch verkleind en ontdaan van locatiegegevens voordat ze online komen.",
+       list: ["Privacy by design", "Automatische pipeline via GitHub Actions"], tags: ["Privacy", "GitHub Actions", "Web"]}
+    ],
+    groups: [["Governance & compliance", ["ISO/IEC 27001", "ISO/IEC 27002:2022", "Risicoanalyse", "Risicomanagement", "Business continuity (BCM)", "Informatiebeveiligingsbeleid", "AVG / privacy"]],
+             ["Offensief & awareness", ["Phishingsimulatie (GoPhish)", "Social engineering", "Mystery guest / fysieke test", "Security awareness"]],
+             ["Onderzoek & advies", ["Risicomatrix", "Interviews & observatie", "Adviesrapportage", "Diagrammen & procesmodellen", "Stakeholdermanagement"]],
+             ["Technisch", ["Linux", "Netwerken", "Python", "Web (HTML/CSS/JS)", "Git & GitHub"]]],
+    why: [["Waar je woont", "Maak je thuis een foto en deel je het originele bestand, dan staat je adres er tot op een paar meter nauwkeurig in. Iedereen die het bestand heeft, kan het uitlezen."],
+          ["Wanneer je ergens bent", "Datum en tijd verraden je dagritme: wanneer je naar school, werk of de sportschool gaat, en wanneer je huis leeg is."],
+          ["Welke spullen je hebt", "Het merk en type van je telefoon of camera vertellen wat je bezit. Dat is handig voor een inbreker, of om een overtuigend nepbericht te schrijven."],
+          ["Munitie voor oplichters", "Met deze details maakt iemand een geloofwaardig verhaal om je te misleiden of te chanteren. Dat heet social engineering, en het werkt beter naarmate iemand meer over je weet."],
+          ["Zo bescherm je jezelf", "Instagram en WhatsApp-foto's halen meestal zelf de metadata weg, maar e-mail, AirDrop, cloudlinks en foto's die je 'als document' stuurt doen dat niet. Twijfel je, gooi de foto dan eerst door deze tool, of zet locatie uit in je camera-app."]],
+    checks: [
+      [1, "Altijd versleuteld via HTTPS", "Elke verbinding met de site loopt via TLS. Onversleuteld laden kan niet.", "live"],
+      [1, "Geen cookies, trackers of analytics", "Ik verzamel niets over bezoekers. Alleen je taal- en modekeuze wordt lokaal in je eigen browser onthouden.", "live"],
+      [1, "Lettertypes en code van de eigen server", "Lettertypes en scripts komen niet van Google of een CDN, dus derden zien niet wie de site bezoekt.", "live"],
+      [1, "Locatiegegevens uit alle foto's verwijderd", "Bij elke upload haalt een automatische stap alle EXIF- en GPS-data weg, zodat er nergens een locatie uitlekt.", "live"],
+      [1, "Klein aanvalsoppervlak", "Statische site: geen database, geen inlogscherm en geen formulieren die misbruikt kunnen worden.", "live"],
+      [1, "Code gecontroleerd met Subresource Integrity", "De bibliotheek van de fototool heeft een vaste versie en een controlehash. Wordt het bestand aangepast, dan weigert de browser het.", "live"],
+      [1, "Videospeler laadt pas na een klik", "De YouTube-speler start pas als je op play drukt. Alleen de voorbeeldafbeeldingen komen vooraf van de beeldserver van YouTube.", "live"],
+      [1, "security.txt", "Een standaardbestand (RFC 9116) op /.well-known/security.txt waarin staat hoe je een kwetsbaarheid veilig bij mij meldt.", "live"]
+    ]
+  },
+  en: {
+    lead: "Fourth-year HBO-ICT Cybersecurity student at The Hague University of Applied Sciences, specialising in Information Security Governance.",
+    meta: ["HBO-ICT · Cybersecurity", "ISG specialisation", "Gouda, NL"],
+    term: [["whoami", "So-Jen Renardus"], ["cat role.txt", "cybersecurity student · HBO-ICT · The Hague University"], ["ls focus/", "governance/  risk-analysis/  iso-27002/  privacy/"], ["cat hobby.txt", "photography & film → see the other side of this site"]],
+    projects: [
+      {big: true, tag: "Graduation project · 2026", title: "Information security analysis for a vocational college",
+       text: "A full analysis of the ICT infrastructure and organisation of a Dutch vocational college, with an advisory report for management. Using interviews, document research and observation, I mapped the risks and wrote a well-founded recommendation for every finding.",
+       list: ["14 recommendations, each tied to an ISO/IEC 27002:2022 control", "Topics: access control, business continuity, incident reporting, change management, data classification and physical security", "Then piloted selected measures myself"],
+       flow: ["Finding", "Risk", "Recommendation", "Pros & cons", "Outcome", "Rationale"],
+       stats: [["14", "recommendations"], ["27002", "ISO standard"], ["9+", "topics"]],
+       tags: ["ISO/IEC 27002:2022", "Risk analysis", "Interviews", "Advisory report"]},
+      {tag: "Client project · Rotterdam", title: "Phishing test and mystery guest at a housing provider for the elderly",
+       text: "For an organisation that arranges housing for older people, I tested how resilient staff are against social engineering, both digitally and physically.",
+       list: ["Set up and ran a realistic phishing campaign with GoPhish", "Three employees fell for the fake email; the results were turned into targeted awareness", "Got inside as a mystery guest using social engineering techniques to test physical security"],
+       tags: ["GoPhish", "Phishing simulation", "Social engineering", "Physical security"]},
+      {tag: "Advisory project", title: "Risk analysis and security advice for a company",
+       text: "A broad look at an organisation's information security, with a risk matrix and concrete recommendations for management.",
+       list: ["Built a risk matrix to prioritise risks", "Advice on business continuity, risk management and general security", "Mapped processes and dependencies in diagrams"],
+       tags: ["Risk matrix", "BCM", "Risk management", "Diagrams"]},
+      {tag: "Proof of concept · 2026", title: "Risk matrix tool",
+       text: "Built during my internship to score risks from the analysis on likelihood and impact, so management can see at a glance where to act first.",
+       list: ["Likelihood × impact scoring", "Prioritising measures"], tags: ["Risk management", "Tooling"]},
+      {tag: "Personal · 2026", title: "This portfolio site",
+       text: "A static site without a database, cookies or tracking. Every photo is resized and stripped of location data automatically before it goes online.",
+       list: ["Privacy by design", "Automated pipeline with GitHub Actions"], tags: ["Privacy", "GitHub Actions", "Web"]}
+    ],
+    groups: [["Governance & compliance", ["ISO/IEC 27001", "ISO/IEC 27002:2022", "Risk analysis", "Risk management", "Business continuity (BCM)", "Security policy", "GDPR / privacy"]],
+             ["Offensive & awareness", ["Phishing simulation (GoPhish)", "Social engineering", "Mystery guest / physical test", "Security awareness"]],
+             ["Research & advice", ["Risk matrix", "Interviews & observation", "Advisory reporting", "Diagrams & process models", "Stakeholder management"]],
+             ["Technical", ["Linux", "Networking", "Python", "Web (HTML/CSS/JS)", "Git & GitHub"]]],
+    why: [["Where you live", "Take a photo at home and share the original file, and your address is in it to within a few metres. Anyone with the file can read it."],
+          ["When you're somewhere", "Date and time reveal your routine: when you go to school, work or the gym, and when your home is empty."],
+          ["What you own", "The make and model of your phone or camera tell what you own. Useful for a burglar, or for writing a convincing fake message."],
+          ["Ammunition for scammers", "With these details someone can build a believable story to trick or blackmail you. That's called social engineering, and it works better the more someone knows about you."],
+          ["How to protect yourself", "Instagram and WhatsApp photos usually strip metadata themselves, but email, AirDrop, cloud links and photos sent 'as a document' don't. When in doubt, run the photo through this tool first, or turn off location in your camera app."]],
+    checks: [
+      [1, "Always encrypted over HTTPS", "Every connection to the site uses TLS. It can't be loaded unencrypted.", "live"],
+      [1, "No cookies, trackers or analytics", "I collect nothing about visitors. Only your language and mode choice is remembered locally in your own browser.", "live"],
+      [1, "Fonts and code served from this site", "Fonts and scripts don't come from Google or a CDN, so no third party sees who visits.", "live"],
+      [1, "Location data removed from every photo", "On every upload an automated step strips all EXIF and GPS data, so no location ever leaks.", "live"],
+      [1, "Small attack surface", "Static site: no database, no login and no forms that can be abused.", "live"],
+      [1, "Code verified with Subresource Integrity", "The photo tool's library has a fixed version and a checksum. If the file is tampered with, the browser refuses it.", "live"],
+      [1, "Video player loads only after a click", "The YouTube player only starts when you press play. Only the preview images come from YouTube's image server beforehand.", "live"],
+      [1, "security.txt", "A standard file (RFC 9116) at /.well-known/security.txt explaining how to report a vulnerability to me safely.", "live"]
+    ]
+  }
+};
+const S = () => SEC[lang];
+
+function renderSec() {
+  const d = S();
+  $("sLead").textContent = d.lead;
+  $("sMeta").innerHTML = d.meta.map(m => `<span class="tag">${esc(m)}</span>`).join("");
+  $("pgrid").innerHTML = d.projects.map(p => p.big ? `
+    <article class="pcard big rv"><div style="display:flex;flex-direction:column;gap:12px">
+      <span class="tag" style="align-self:flex-start">${esc(p.tag)}</span><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>
+      <ul>${p.list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      <div class="tags">${p.tags.map(x => `<span class="tag">${esc(x)}</span>`).join("")}</div></div>
+      <div style="display:flex;flex-direction:column;gap:16px;justify-content:center">
+        <div class="stat">${p.stats.map(([a, b]) => `<div><b>${esc(a)}</b><small>${esc(b)}</small></div>`).join("")}</div>
+        <div class="flow">${p.flow.map(x => `<span>${esc(x)}</span>`).join("<i>→</i>")}</div>
+      </div></article>` : `
+    <article class="pcard rv"><span class="tag" style="align-self:flex-start">${esc(p.tag)}</span><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>
+      <ul>${p.list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      <div class="tags">${p.tags.map(x => `<span class="tag">${esc(x)}</span>`).join("")}</div></article>`).join("");
+  $("sgroups").innerHTML = d.groups.map(([h, xs]) => `<div class="rv"><h3>${esc(h)}</h3><div class="chips2">${xs.map(x => `<span>${esc(x)}</span>`).join("")}</div></div>`).join("");
+  $("why").innerHTML = d.why.map(([h, x], i) => `<div class="rv ${i === d.why.length - 1 ? "tip" : ""}"><b>${esc(h)}</b><p>${esc(x)}</p></div>`).join("");
+  if (!exFile) resetTool();
+  $("checks").innerHTML = d.checks.map(([ok, h, t, st]) => `<div class="check rv ${ok ? "" : "todo"}"><i>${ok ? "✓" : "…"}</i><div><b>${esc(h)}</b><small>${esc(t)}</small></div><em>${esc(st)}</em></div>`).join("");
+  $("slinks").innerHTML = `<div class="trow"><span class="tag">${esc(t("locLbl"))}</span><span class="tag">${esc(S().meta[0])}</span></div><a class="btn ghost" href="#top" data-go="foto">${t("toFoto")}</a>`;
+  [$("pgrid"), $("sgroups"), $("checks"), $("why")].forEach(observe);
+  typeTerm();
+}
+let termRun = 0;
+function typeTerm() {
+  const run = ++termRun, out = $("termOut"), lines = S().term;
+  if (reduce) { out.innerHTML = lines.map(([c, r]) => `<span class="p">$</span> ${esc(c)}\n<span class="d">${esc(r)}</span>\n`).join("") + `<span class="p">$</span> <span class="caret"></span>`; return; }
+  let html = "", li = 0, ci = 0, phase = 0;
+  (function step() {
+    if (run !== termRun) return;
+    if (li >= lines.length) { out.innerHTML = html + `<span class="p">$</span> <span class="caret"></span>`; return; }
+    const [cmd, res] = lines[li];
+    if (phase === 0) { ci++; out.innerHTML = html + `<span class="p">$</span> ${esc(cmd.slice(0, ci))}<span class="caret"></span>`; if (ci >= cmd.length) phase = 1; setTimeout(step, 45 + Math.random() * 50); }
+    else { html += `<span class="p">$</span> ${esc(cmd)}\n<span class="d">${esc(res)}</span>\n`; li++; ci = 0; phase = 0; out.innerHTML = html; setTimeout(step, 380); }
+  })();
+}
+function setMode(m, scroll = true, anim = true) {
+  mode = m; document.documentElement.dataset.mode = m;
+  try { localStorage.setItem("modus", m); } catch (e) {}
+  document.body.classList.remove("switch"); if (anim) { void document.body.offsetWidth; document.body.classList.add("switch"); }
+  if (m === "sec") renderSec();
+  $("logo").setAttribute("href", m === "sec" ? "#stop" : "#top");
+  if (scroll) scrollTo({top: 0, behavior: "instant"});
+}
+/* overgang: naar security = "decrypt", naar foto = sluiter */
+let busy = false;
+function goMode(m, from) {
+  if (m === mode || busy) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return setMode(m);
+  busy = true;
+  const tx = $("tx"), r = from ? from.getBoundingClientRect() : {left: innerWidth / 2, top: 0, width: 0, height: 0};
+  tx.style.setProperty("--x", (r.left + r.width / 2) + "px");
+  tx.style.setProperty("--y", (r.top + r.height / 2) + "px");
+  const name = "So-Jen Renardus";
+  if (m === "sec") {
+    tx.innerHTML = `<div class="dec"><div class="code"><span id="txN"></span><small>&gt; ${lang === "en" ? "entering security mode" : "security-modus laden"} <i></i></small></div></div>`;
+    tx.className = "on sec";
+    const el = $("txN"), chars = "!<>-_\\/[]{}=+*^?#01ABCDEF", t0 = performance.now();
+    (function scr(now) {
+      const p = Math.min(1, (now - t0 - 250) / 800);
+      el.textContent = [...name].map((c, k) => c === " " || k / name.length < p ? c : chars[Math.random() * chars.length | 0]).join("");
+      if (now - t0 < 1250) requestAnimationFrame(scr); else el.textContent = name;
+    })(t0);
+    setTimeout(() => setMode(m, true, false), 600);
+    setTimeout(() => { tx.className = ""; tx.innerHTML = ""; busy = false; }, 1720);
+  } else {
+    tx.innerHTML = `<div class="bl t"></div><div class="bl b"></div><div class="vf"><span>${name}</span></div><div class="fl"></div>`;
+    tx.className = "on foto";
+    setTimeout(() => setMode(m, true, false), 440);
+    setTimeout(() => { tx.className = ""; tx.innerHTML = ""; busy = false; }, 1520);
+  }
+}
+$("mode").addEventListener("click", e => goMode(mode === "sec" ? "foto" : "sec", e.currentTarget));
+document.addEventListener("click", e => { const a = e.target.closest("[data-go]"); if (a) { e.preventDefault(); goMode(a.dataset.go, a); } });
+
+/* ---------- EXIF-tool ---------- */
+let exFile = null, exUrl = null;
+function emptyDrop() { $("dropIn").innerHTML = `<b>${t("exDrop")}</b><br><small>${t("exOr")}</small>`; }
+function resetTool() {
+  exFile = null; if (exUrl) URL.revokeObjectURL(exUrl); exUrl = null;
+  $("exFile").value = ""; emptyDrop(); $("exReset").hidden = true;
+  $("exOut").innerHTML = `<span style="color:#6f7f89">${t("exWait")}</span>`;
+}
+$("exReset").addEventListener("click", resetTool);
+const fmtShutter = v => !v ? "" : v >= 1 ? v + " s" : "1/" + Math.round(1 / v) + " s";
+async function inspect(file) {
+  exFile = file; if (exUrl) URL.revokeObjectURL(exUrl);
+  const url = exUrl = URL.createObjectURL(file);
+  $("dropIn").innerHTML = `<img src="${url}" alt=""><small>${esc(file.name)} · ${Math.round(file.size / 1024)} KB</small>`;
+  $("exReset").hidden = false;
+  $("exOut").innerHTML = `<span style="color:#6f7f89">${t("exReading")}</span>`;
+  let d = null;
+  try { d = window.exifr ? await exifr.parse(file, {tiff: true, exif: true, gps: true, xmp: true, iptc: true}) : null; } catch (e) { d = null; }
+  if (!window.exifr) { $("exOut").innerHTML = `<div class="warn">${t("exNoLib")}</div>`; return; }
+  const n = d ? Object.keys(d).length : 0;
+  const rows = [];
+  if (d) {
+    const cam = [d.Make, d.Model].filter(Boolean).join(" ");
+    if (cam) rows.push([t("exCam"), cam]);
+    if (d.LensModel) rows.push([t("exLens"), d.LensModel]);
+    const set = [fmtShutter(d.ExposureTime), d.FNumber && "f/" + d.FNumber, d.ISO && "ISO " + d.ISO, d.FocalLength && d.FocalLength + " mm"].filter(Boolean).join(" · ");
+    if (set) rows.push([t("exSet"), set]);
+    const dt = d.DateTimeOriginal || d.CreateDate;
+    if (dt) rows.push([t("exDate"), dt instanceof Date ? dt.toLocaleString(lang === "nl" ? "nl-NL" : "en-GB") : String(dt)]);
+    if (d.Software) rows.push([t("exSoft"), d.Software]);
+    if (d.Artist || d.Copyright) rows.push([t("exOwner"), [d.Artist, d.Copyright].filter(Boolean).join(" · ")]);
+    if (d.latitude != null) rows.push([t("exGps"), `${d.latitude.toFixed(5)}, ${d.longitude.toFixed(5)}`]);
+  }
+  const gps = d && d.latitude != null;
+  $("exOut").innerHTML =
+    (gps ? `<div class="warn">⚠ ${t("exGpsWarn")}</div>` : n ? `<div class="warn ok">✓ ${t("exNoGps")}</div>` : `<div class="warn ok">✓ ${t("exClean")}</div>`) +
+    (rows.length ? `<table>${rows.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</table>` : "") +
+    (n ? `<p style="color:#6f7f89;margin:12px 0 0">${t("exTotal").replace("{n}", n)}</p><button class="btn" id="exStrip" type="button">${t("exStrip")}</button><div id="exRes"></div>` : "");
+  if (n) $("exStrip").onclick = strip;
+}
+async function strip() {
+  const b = $("exStrip"); b.disabled = true;
+  try {
+    const bmp = await createImageBitmap(exFile, {imageOrientation: "from-image"});
+    const c = document.createElement("canvas"); c.width = bmp.width; c.height = bmp.height;
+    c.getContext("2d").drawImage(bmp, 0, 0);
+    const blob = await new Promise(r => c.toBlob(r, "image/jpeg", .92));
+    const left = window.exifr ? await exifr.parse(blob).catch(() => null) : null;
+    const name = exFile.name.replace(/\.[^.]+$/, "") + (lang === "nl" ? "-schoon.jpg" : "-clean.jpg");
+    const u = URL.createObjectURL(blob);
+    $("exRes").innerHTML = `<div class="warn ok" style="margin-top:14px">✓ ${t("exDone").replace("{kb}", Math.round(blob.size / 1024)).replace("{n}", left ? Object.keys(left).length : 0)}</div><a class="btn" href="${u}" download="${esc(name)}">${t("exDl")}</a>`;
+  } catch (e) { $("exRes").innerHTML = `<div class="warn">${t("exFail")}</div>`; b.disabled = false; }
+}
+$("exFile").addEventListener("change", e => { const f = e.target.files[0]; if (f) inspect(f); });
+["dragenter", "dragover"].forEach(ev => $("drop").addEventListener(ev, e => { e.preventDefault(); $("drop").classList.add("over"); }));
+["dragleave", "drop"].forEach(ev => $("drop").addEventListener(ev, e => { e.preventDefault(); $("drop").classList.remove("over"); }));
+$("drop").addEventListener("drop", e => { const f = e.dataTransfer.files[0]; if (f) inspect(f); });
+
 /* ---------- Taal (NL / EN) ---------- */
 const T = {
-  nl: {onYt:"Bekijk op YouTube ↗", video:"Video", films:"Bewegend beeld", series:"Series", work:"Werk", about:"Over mij", aboutMe:"Over mij", contact:"Contact", drag:"Sleep om te draaien", seeWork:"Bekijk het werk ↓", stories:"Verhalen in beelden", allWork:"Al het werk", photo:"foto", photos:"foto's", all:"Alles", cta:"Laten we iets maken", back:"← Terug", serie:"Serie", demo:"Voorbeeldfoto's — vervang ze door je eigen werk.", rights:"Alle foto's zijn auteursrechtelijk beschermd", portraitOf:"Portret van", openSeries:"Open serie", filter:"Filter op categorie", switchTo:"Switch to English",
+  nl: {mFoto:"Foto", sProjects:"Projecten", sSkills:"Skills", sTools:"Tools", sSite:"Deze site", sProjSub:"Wat ik gebouwd en onderzocht heb", sFill:"voorbeeld — aanvullen", sNeed:"link nodig", toFoto:"← Naar mijn fotografie",
+        exTitle:"Wat verraadt jouw foto?", exSub:"Fotografie × privacy", exIntro:"Elke foto bevat verborgen gegevens: je camera, het tijdstip en vaak je exacte locatie. Sleep een foto hierheen en zie wat er allemaal in zit. Alles gebeurt in je eigen browser; er wordt niets geüpload.", exDrop:"Sleep een foto hierheen", exOr:"of klik om er een te kiezen", exWait:"De gegevens verschijnen hier.", exReading:"Foto wordt gelezen…", exNoLib:"De analysebibliotheek kon niet laden. Probeer het opnieuw.", exCam:"Camera", exLens:"Lens", exSet:"Instellingen", exDate:"Gemaakt op", exSoft:"Software", exOwner:"Maker", exGps:"Locatie (GPS)", exGpsWarn:"Deze foto verraadt waar hij gemaakt is. Deel je hem online, dan kan iedereen die plek terugvinden.", exNoGps:"Geen locatie gevonden, maar wel andere gegevens.", exClean:"Geen metadata gevonden. Deze foto is schoon.", exTotal:"{n} velden gevonden in totaal.", exStrip:"Verwijder alle metadata", exDone:"Schone versie gemaakt ({kb} KB, {n} metadatavelden over).", exDl:"Download schone foto", exFail:"Dit bestandstype kan ik niet opschonen.", exReset:"✕ Foto verwijderen", whyH:"Waarom is dit belangrijk?", contactH:"Contact", locLbl:"Gouda, Nederland",
+        siteTitle:"Hoe deze site beveiligd is", siteSub:"Wat ik zelf toepas", onYt:"Bekijk op YouTube ↗", video:"Video", films:"Bewegend beeld", series:"Series", work:"Werk", about:"Over mij", aboutMe:"Over mij", contact:"Contact", drag:"Sleep om te draaien", seeWork:"Bekijk het werk ↓", stories:"Verhalen in beelden", allWork:"Al het werk", photo:"foto", photos:"foto's", all:"Alles", cta:"Laten we iets maken", back:"← Terug", serie:"Serie", demo:"Voorbeeldfoto's — vervang ze door je eigen werk.", rights:"Alle foto's zijn auteursrechtelijk beschermd", portraitOf:"Portret van", openSeries:"Open serie", filter:"Filter op categorie", switchTo:"Switch to English",
         cats:{Straat:"Straat", Portret:"Portret", Lichaam:"Lichaam", Natuur:"Natuur", Reizen:"Reizen"}},
-  en: {onYt:"Watch on YouTube ↗", video:"Video", films:"Moving image", series:"Series", work:"Work", about:"About", aboutMe:"About me", contact:"Contact", drag:"Drag to rotate", seeWork:"See the work ↓", stories:"Stories in pictures", allWork:"All work", photo:"photo", photos:"photos", all:"All", cta:"Let's make something", back:"← Back", serie:"Series", demo:"Sample photos — replace them with your own work.", rights:"All photos are protected by copyright", portraitOf:"Portrait of", openSeries:"Open series", filter:"Filter by category", switchTo:"Wissel naar Nederlands",
+  en: {mFoto:"Photo", sProjects:"Projects", sSkills:"Skills", sTools:"Tools", sSite:"This site", sProjSub:"What I've built and researched", sFill:"example — to be completed", sNeed:"link needed", toFoto:"← To my photography",
+        exTitle:"What does your photo give away?", exSub:"Photography × privacy", exIntro:"Every photo carries hidden data: your camera, the time and often your exact location. Drop a photo here to see what's inside. Everything happens in your own browser; nothing is uploaded.", exDrop:"Drop a photo here", exOr:"or click to choose one", exWait:"The data will appear here.", exReading:"Reading photo…", exNoLib:"The analysis library couldn't load. Please try again.", exCam:"Camera", exLens:"Lens", exSet:"Settings", exDate:"Taken on", exSoft:"Software", exOwner:"Creator", exGps:"Location (GPS)", exGpsWarn:"This photo reveals where it was taken. Share it online and anyone can find that place.", exNoGps:"No location found, but other data is present.", exClean:"No metadata found. This photo is clean.", exTotal:"{n} fields found in total.", exStrip:"Remove all metadata", exDone:"Clean version created ({kb} KB, {n} metadata fields left).", exDl:"Download clean photo", exFail:"I can't clean this file type.", exReset:"✕ Remove photo", whyH:"Why does this matter?", contactH:"Contact", locLbl:"Gouda, the Netherlands",
+        siteTitle:"How this site is secured", siteSub:"What I practise myself", onYt:"Watch on YouTube ↗", video:"Video", films:"Moving image", series:"Series", work:"Work", about:"About", aboutMe:"About me", contact:"Contact", drag:"Drag to rotate", seeWork:"See the work ↓", stories:"Stories in pictures", allWork:"All work", photo:"photo", photos:"photos", all:"All", cta:"Let's make something", back:"← Back", serie:"Series", demo:"Sample photos — replace them with your own work.", rights:"All photos are protected by copyright", portraitOf:"Portrait of", openSeries:"Open series", filter:"Filter by category", switchTo:"Wissel naar Nederlands",
         cats:{Straat:"Street", Portret:"Portrait", Lichaam:"Body", Natuur:"Nature", Reizen:"Travel"}}
 };
 let lang = (() => { try { const v = localStorage.getItem("taal"); if (v === "nl" || v === "en") return v; } catch (e) {} return /^nl/i.test(navigator.language || "") ? "nl" : "en"; })();
@@ -453,6 +893,7 @@ function render(cfg, data, ser, vid) {
   let hl = PHOTOS.map((f, i) => i).filter(i => PHOTOS[i].highlight);
   if (hl.length < 3) hl = PHOTOS.map((f, i) => i).slice(0, 8);
   carousel(hl);
+  $("logo").setAttribute("href", mode === "sec" ? "#stop" : "#top");
   route();
 }
 
@@ -493,6 +934,7 @@ function applyLang() {
   document.querySelectorAll("#ring [data-i]").forEach(b => { const f = PHOTOS[+b.dataset.i]; b.setAttribute("aria-label", "Open " + f.t); b.querySelector("img").alt = f.t; });
   if ($("sv").classList.contains("open")) route();
   if ($("lb").classList.contains("open")) show(cur);
+  if (mode === "sec") renderSec();
 }
 $("lang").addEventListener("click", () => {
   lang = lang === "nl" ? "en" : "nl";
