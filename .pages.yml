@@ -1,0 +1,65 @@
+media:
+  input: fotos
+  output: /fotos
+  categories: [image]
+
+content:
+  - name: fotos
+    label: Foto's
+    type: file
+    path: fotos.json
+    fields:
+      - name: fotos
+        label: Foto's
+        type: object
+        list: true
+        fields:
+          - name: foto
+            label: Foto
+            type: image
+          - name: titel
+            label: Titel
+            type: string
+          - name: highlight
+            label: Laten draaien op het voorblad
+            type: boolean
+
+  - name: instellingen
+    label: Instellingen
+    type: file
+    path: instellingen.json
+    fields:
+      - name: naam
+        label: Naam op het voorblad
+        type: string
+      - name: ondertitel
+        label: Ondertitel
+        type: string
+      - name: kolommen
+        label: Foto's per rij (groot scherm)
+        type: number
+      - name: draaitijd
+        label: Seconden voor één rondje van de carrousel
+        type: number
+      - name: as
+        label: Draairichting carrousel
+        type: select
+        options:
+          values:
+            - { value: y, label: Zijwaarts }
+            - { value: x, label: Als een rad omhoog }
+      - name: portret
+        label: Portretfoto bij Over mij
+        type: image
+      - name: over
+        label: Tekst over mij
+        type: text
+      - name: email
+        label: E-mailadres
+        type: string
+      - name: instagram
+        label: Instagram-link
+        type: string
+      - name: vsco
+        label: VSCO-link
+        type: string
