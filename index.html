@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>So-Jen Renardus — Portfolio</title>
-<meta name="claude:search" content="Tweetalig (Nederlands/Engels) fotografieportfolio met een voorblad waarop een 3D-carrousel van highlights draait die je zelf kunt slepen, en een achtergrondgloed die meekleurt met de foto vooraan. Daaronder series, een filterbaar raster met alle foto's, een vergrootweergave met camera-instellingen, over mij en contact. Donker ontwerp met filmkorrel.">
+<meta name="claude:search" content="Tweetalig (Nederlands/Engels) fotografieportfolio met een voorblad waarop een 3D-carrousel van highlights draait die je zelf kunt slepen, en een achtergrondgloed die meekleurt met de foto vooraan. Daaronder series, video's die je op de pagina afspeelt, een filterbaar raster met alle foto's, een vergrootweergave met camera-instellingen, over mij en contact. Donker ontwerp met filmkorrel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -38,13 +38,15 @@ html[lang=nl] .lang [data-l=nl],html[lang=en] .lang [data-l=en]{color:var(--ink)
 nav ul a{text-decoration:none;color:var(--mute);font-size:15px;padding:12px 0;transition:color .2s}
 nav ul a:hover{color:var(--ink)}
 @media(max-width:560px){nav .logo{font-size:16px}nav ul{gap:10px}nav ul a{font-size:12.5px}.lang{padding:5px 8px;font-size:11.5px;min-height:30px}}
-@media(max-width:400px){nav li:has(a[href="#contact"]){display:none}}
+@media(max-width:560px){nav li:has(a[href="#contact"]){display:none}}
+@media(max-width:400px){nav li:has(a[href="#series"]){display:none}}
 </style>
 <nav>
   <div class="wrap">
     <a class="logo" href="#top" id="logo">So-Jen Renardus</a>
     <ul>
       <li><a href="#series" data-t="series">Series</a></li>
+      <li><a href="#video" data-t="video">Video</a></li>
       <li><a href="#werk" data-t="work">Werk</a></li>
       <li><a href="#over" data-t="about">Over mij</a></li>
       <li><a href="#contact" data-t="contact">Contact</a></li>
@@ -100,6 +102,37 @@ nav ul a:hover{color:var(--ink)}
     <div class="sgrid" id="sgrid"></div>
   </div>
 </section>
+
+<style>
+#video{padding:clamp(64px,10vw,120px) 0 0}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(10px,1.6vw,20px)}
+.vcard{display:block;width:100%;border:0;padding:0;background:none;color:var(--ink);text-align:left;cursor:pointer}
+.vthumb{position:relative;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:var(--bg2)}
+.vthumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease,filter .8s}
+.vcard:hover .vthumb img{transform:scale(1.04);filter:brightness(.75)}
+.play{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:#0e0f11b3;backdrop-filter:blur(6px);border:1px solid #fff4;display:grid;place-items:center;transition:transform .3s,background .3s}
+.play::after{content:"";margin-left:5px;border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.vcard:hover .play{transform:scale(1.1);background:var(--acc)}
+.vcard:hover .play::after{border-left-color:#0e0f11}
+.vcard b{display:block;font:400 28px/1.1 var(--serif);margin-top:14px}
+.vcard small{color:var(--mute);font-size:14px}
+.vm{margin:0;position:fixed;inset:0;z-index:55;background:#08090bf7;display:none;align-items:center;justify-content:center;padding:64px clamp(8px,4vw,64px)}
+.vm.open{display:flex;animation:fade .25s}
+.vm .frame{width:min(100%,calc((100vh - 140px)*16/9));aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden}
+.vm iframe{width:100%;height:100%;border:0;display:block}
+.vm button{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:1px solid #fff3;background:#0006;color:#fff;font-size:22px;cursor:pointer}
+.vm button:hover{border-color:var(--acc);color:var(--acc)}
+</style>
+<section id="video" hidden>
+  <div class="wrap">
+    <div class="head"><h2 data-t="video">Video</h2><span data-t="films">Bewegend beeld</span></div>
+    <div class="vgrid" id="vgrid"></div>
+  </div>
+</section>
+<figure class="vm" id="vm" role="dialog" aria-modal="true" aria-label="Video">
+  <div class="frame" id="vframe"></div>
+  <button id="vmX" aria-label="Sluiten">×</button>
+</figure>
 
 <style>
 #werk{padding:clamp(64px,10vw,120px) 0}
@@ -230,13 +263,13 @@ function fake(i, ratio) {
 }
 const laad = f => fetch(f, {cache:"no-store"}).then(r => r.ok ? r.json() : null).catch(() => null);
 
-let C = STANDAARD, PHOTOS = [], SERIES = [], filter = "Alles";
+let C = STANDAARD, PHOTOS = [], SERIES = [], VIDEOS = [], filter = "Alles";
 
 /* ---------- Taal (NL / EN) ---------- */
 const T = {
-  nl: {series:"Series", work:"Werk", about:"Over mij", aboutMe:"Over mij", contact:"Contact", drag:"Sleep om te draaien", seeWork:"Bekijk het werk ↓", stories:"Verhalen in beelden", allWork:"Al het werk", photo:"foto", photos:"foto's", all:"Alles", cta:"Laten we iets maken", back:"← Terug", serie:"Serie", demo:"Voorbeeldfoto's — vervang ze door je eigen werk.", rights:"Alle foto's zijn auteursrechtelijk beschermd", portraitOf:"Portret van", openSeries:"Open serie", filter:"Filter op categorie", switchTo:"Switch to English",
+  nl: {video:"Video", films:"Bewegend beeld", series:"Series", work:"Werk", about:"Over mij", aboutMe:"Over mij", contact:"Contact", drag:"Sleep om te draaien", seeWork:"Bekijk het werk ↓", stories:"Verhalen in beelden", allWork:"Al het werk", photo:"foto", photos:"foto's", all:"Alles", cta:"Laten we iets maken", back:"← Terug", serie:"Serie", demo:"Voorbeeldfoto's — vervang ze door je eigen werk.", rights:"Alle foto's zijn auteursrechtelijk beschermd", portraitOf:"Portret van", openSeries:"Open serie", filter:"Filter op categorie", switchTo:"Switch to English",
         cats:{Straat:"Straat", Portret:"Portret", Lichaam:"Lichaam", Natuur:"Natuur", Reizen:"Reizen"}},
-  en: {series:"Series", work:"Work", about:"About", aboutMe:"About me", contact:"Contact", drag:"Drag to rotate", seeWork:"See the work ↓", stories:"Stories in pictures", allWork:"All work", photo:"photo", photos:"photos", all:"All", cta:"Let's make something", back:"← Back", serie:"Series", demo:"Sample photos — replace them with your own work.", rights:"All photos are protected by copyright", portraitOf:"Portrait of", openSeries:"Open series", filter:"Filter by category", switchTo:"Wissel naar Nederlands",
+  en: {video:"Video", films:"Moving image", series:"Series", work:"Work", about:"About", aboutMe:"About me", contact:"Contact", drag:"Drag to rotate", seeWork:"See the work ↓", stories:"Stories in pictures", allWork:"All work", photo:"photo", photos:"photos", all:"All", cta:"Let's make something", back:"← Back", serie:"Series", demo:"Sample photos — replace them with your own work.", rights:"All photos are protected by copyright", portraitOf:"Portrait of", openSeries:"Open series", filter:"Filter by category", switchTo:"Wissel naar Nederlands",
         cats:{Straat:"Street", Portret:"Portrait", Lichaam:"Body", Natuur:"Nature", Reizen:"Travel"}}
 };
 let lang = (() => { try { const v = localStorage.getItem("taal"); if (v === "nl" || v === "en") return v; } catch (e) {} return /^nl/i.test(navigator.language || "") ? "nl" : "en"; })();
@@ -393,7 +426,8 @@ function tint(img) {
 }
 
 /* ---------- Alles opbouwen ---------- */
-function render(cfg, data, ser) {
+function render(cfg, data, ser, vid) {
+  VIDEOS = (vid?.videos || []).filter(v => v && v.youtube);
   C = {...STANDAARD, ...(cfg || {})};
   PHOTOS = (data?.fotos || []).filter(f => f && (f.foto || f.titel));
   SERIES = (ser?.series || []).filter(s => s && s.slug);
@@ -419,6 +453,24 @@ function render(cfg, data, ser) {
   route();
 }
 
+/* ---------- Video's ---------- */
+const ytId = u => { const m = String(u || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : ""; };
+function renderVideos() {
+  const list = VIDEOS.map(v => ({...v, id: ytId(v.youtube)})).filter(v => v.id);
+  $("video").hidden = !list.length;
+  $("vgrid").innerHTML = list.map(v => `<button class="vcard rv" data-v="${v.id}" aria-label="Play ${esc(L(v,"titel"))}"><span class="vthumb"><img src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'" alt="" loading="lazy"><span class="play"></span></span><b>${esc(L(v,"titel"))}</b><small>${esc(L(v,"tekst") || "")}</small></button>`).join("");
+  observe($("vgrid"));
+}
+$("vgrid").addEventListener("click", e => {
+  const b = e.target.closest("[data-v]"); if (!b) return;
+  $("vframe").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${esc(b.querySelector("b").textContent)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  $("vm").classList.add("open"); document.body.style.overflow = "hidden"; $("vmX").focus();
+});
+const closeVm = () => { $("vm").classList.remove("open"); $("vframe").innerHTML = ""; document.body.style.overflow = ""; };
+$("vmX").onclick = closeVm;
+$("vm").addEventListener("click", e => { if (e.target.id === "vm") closeVm(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && $("vm").classList.contains("open")) closeVm(); });
+
 function applyLang() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
@@ -432,7 +484,8 @@ function applyLang() {
   const present = CATS.filter(c => PHOTOS.some(f => f.categorie === c));
   $("chips").hidden = present.length < 2;
   $("chips").innerHTML = ["Alles", ...present].map(c => `<button data-c="${c}" aria-pressed="false">${esc(c === "Alles" ? t("all") : T[lang].cats[c] || c)}</button>`).join("");
-  renderGrid(); renderSeries();
+  renderGrid(); renderSeries(); renderVideos();
+  $("vmX").setAttribute("aria-label", lang === "nl" ? "Sluiten" : "Close");
   document.querySelectorAll("#ring [data-i]").forEach(b => { const f = PHOTOS[+b.dataset.i]; b.setAttribute("aria-label", "Open " + f.t); b.querySelector("img").alt = f.t; });
   if ($("sv").classList.contains("open")) route();
   if ($("lb").classList.contains("open")) show(cur);
@@ -444,8 +497,8 @@ $("lang").addEventListener("click", () => {
 });
 
 const RESERVE_FOTOS = {fotos: ["Avondlicht","Wachten op de tram","Markt","Zuidkust","Portret","Grachten","Mist","Duinpad"].map((t, i) => ({titel:t, highlight:i % 2 === 0, categorie:CATS[i % 5]}))};
-Promise.all([laad("instellingen.json"), laad("fotos.json"), laad("series.json")])
-  .then(([c, d, s]) => render(c, d?.fotos?.length ? d : RESERVE_FOTOS, s));
+Promise.all([laad("instellingen.json"), laad("fotos.json"), laad("series.json"), laad("videos.json")])
+  .then(([c, d, s, v]) => render(c, d?.fotos?.length ? d : RESERVE_FOTOS, s, v));
 }
 </script>
 </body>

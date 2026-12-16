@@ -83,6 +83,32 @@ content:
             label: Omslagfoto
             type: image
 
+  - name: videos
+    label: Video's
+    type: file
+    path: videos.json
+    fields:
+      - name: videos
+        label: Video's
+        type: object
+        list: true
+        fields:
+          - name: youtube
+            label: YouTube-link
+            type: string
+          - name: titel
+            label: Titel (Nederlands)
+            type: string
+          - name: titel_en
+            label: Titel (Engels)
+            type: string
+          - name: tekst
+            label: Korte omschrijving (Nederlands)
+            type: string
+          - name: tekst_en
+            label: Korte omschrijving (Engels)
+            type: string
+
   - name: instellingen
     label: Instellingen
     type: file

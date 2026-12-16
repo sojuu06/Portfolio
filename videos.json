@@ -1,0 +1,18 @@
+{
+  "videos": [
+    {
+      "youtube": "https://www.youtube.com/watch?v=TvR1KPzmgLs",
+      "titel": "The Chase V2",
+      "titel_en": "The Chase V2",
+      "tekst": "Korte film",
+      "tekst_en": "Short film"
+    },
+    {
+      "youtube": "https://www.youtube.com/watch?v=5Q_9zu6eheo",
+      "titel": "Adidas commercial (mockup)",
+      "titel_en": "Adidas commercial (mockup)",
+      "tekst": "Concept voor een reclame",
+      "tekst_en": "Commercial concept"
+    }
+  ]
+}
