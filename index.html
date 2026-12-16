@@ -201,15 +201,6 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:48px 16px 32px
   <button class="n" id="lbN" aria-label="Volgende foto">›</button>
 </figure>
 
-<style>
-#cur{position:fixed;left:0;top:0;z-index:70;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:1.5px solid #fff;pointer-events:none;mix-blend-mode:difference;display:none;place-items:center;font:600 11px Inter,sans-serif;color:#fff;transition:width .25s,height .25s,margin .25s,background .25s}
-#cur span{opacity:0;transition:opacity .2s}
-.fine #cur{display:grid}
-#cur.big{width:76px;height:76px;margin:-38px 0 0 -38px;background:#fff;color:#000}
-#cur.big span{opacity:1}
-.fine [data-i],.fine .stage,.fine .scard{cursor:none!important}
-</style>
-<div id="cur" aria-hidden="true"><span id="curT">Bekijk</span></div>
 
 <script>
 {
@@ -377,19 +368,6 @@ function tint(img) {
     h = Math.round(h * 60 + 360) % 360;
     return `hsl(${h} ${Math.round(Math.min(s * 1.3, .55) * 100)}% 20%)`;
   } catch (e) { return "#1d2630"; }
-}
-
-/* ---------- Eigen cursor ---------- */
-if (matchMedia("(pointer: fine)").matches && !reduce) {
-  document.documentElement.classList.add("fine");
-  const c = $("cur"); let mx = -100, my = -100, x = -100, y = -100;
-  addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; });
-  addEventListener("mouseover", e => {
-    const onStage = e.target.closest(".stage"), onPic = e.target.closest("[data-i],.scard");
-    c.classList.toggle("big", !!(onStage || onPic));
-    $("curT").textContent = onStage ? "Sleep" : e.target.closest(".scard") ? "Open" : "Bekijk";
-  });
-  (function loop() { x += (mx - x) * .22; y += (my - y) * .22; c.style.transform = `translate(${x}px,${y}px)`; requestAnimationFrame(loop); })();
 }
 
 /* ---------- Alles opbouwen ---------- */
