@@ -23,6 +23,56 @@ content:
           - name: highlight
             label: Laten draaien op het voorblad
             type: boolean
+          - name: categorie
+            label: Categorie (filter boven het raster)
+            type: select
+            options:
+              values: [Straat, Portret, Lichaam, Natuur, Reizen]
+          - name: serie
+            label: Serie
+            type: select
+            options:
+              values:
+                - { value: "", label: Geen serie }
+                - { value: in-beweging, label: In beweging }
+                - { value: lichaam, label: Lichaam }
+                - { value: zwitserland, label: Zwitserland }
+                - { value: portugal, label: Portugal }
+          - name: sluitertijd
+            label: Sluitertijd (bijv. 1/15)
+            type: string
+          - name: diafragma
+            label: Diafragma (bijv. 8)
+            type: string
+          - name: iso
+            label: ISO
+            type: string
+          - name: brandpunt
+            label: Brandpuntsafstand in mm
+            type: string
+
+  - name: series
+    label: Series
+    type: file
+    path: series.json
+    fields:
+      - name: series
+        label: Series
+        type: object
+        list: true
+        fields:
+          - name: slug
+            label: Code (kleine letters, geen spaties; moet gelijk zijn aan de keuze bij Foto's)
+            type: string
+          - name: titel
+            label: Titel
+            type: string
+          - name: tekst
+            label: Introtekst
+            type: text
+          - name: omslag
+            label: Omslagfoto
+            type: image
 
   - name: instellingen
     label: Instellingen
@@ -48,6 +98,9 @@ content:
           values:
             - { value: y, label: Zijwaarts }
             - { value: x, label: Als een rad omhoog }
+      - name: camera
+        label: Camera (getoond bij de foto-instellingen)
+        type: string
       - name: portret
         label: Portretfoto bij Over mij
         type: image

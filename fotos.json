@@ -3,257 +3,563 @@
     {
       "foto": "/fotos/DSC02880.jpg",
       "titel": "Boog",
-      "highlight": true
+      "highlight": true,
+      "categorie": "Lichaam",
+      "serie": "lichaam",
+      "sluitertijd": "1/60",
+      "diafragma": "9",
+      "iso": "100",
+      "brandpunt": "34"
     },
     {
       "foto": "/fotos/centraal-station.jpg",
       "titel": "Centraal Station",
-      "highlight": true
+      "highlight": true,
+      "categorie": "Straat",
+      "serie": "in-beweging",
+      "sluitertijd": "1/5",
+      "diafragma": "6.3",
+      "iso": "800",
+      "brandpunt": "27"
     },
     {
       "foto": "/fotos/bergmeer.jpg",
       "titel": "Bergmeer",
-      "highlight": true
+      "highlight": true,
+      "categorie": "Natuur",
+      "serie": "zwitserland",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/twee-mannen.jpg",
       "titel": "Twee mannen op het zebrapad",
-      "highlight": true
+      "highlight": true,
+      "categorie": "Straat",
+      "serie": "in-beweging",
+      "sluitertijd": "1/15",
+      "diafragma": "8",
+      "iso": "100",
+      "brandpunt": "50"
     },
     {
       "foto": "/fotos/stilstaan.jpg",
       "titel": "Stilstaan in de stad",
-      "highlight": true
+      "highlight": true,
+      "categorie": "Straat",
+      "serie": "in-beweging",
+      "sluitertijd": "2",
+      "diafragma": "5",
+      "iso": "100",
+      "brandpunt": "24"
     },
     {
       "foto": "/fotos/snelweg-nacht.jpg",
       "titel": "Lichtsporen op de snelweg",
-      "highlight": true
+      "highlight": true,
+      "categorie": "Straat",
+      "serie": "in-beweging",
+      "sluitertijd": "15",
+      "diafragma": "20",
+      "iso": "100",
+      "brandpunt": "16"
     },
     {
       "foto": "/fotos/lichaam-druppels.jpg",
       "titel": "Druppels",
-      "highlight": true
+      "highlight": true,
+      "categorie": "Lichaam",
+      "serie": "lichaam",
+      "sluitertijd": "1/160",
+      "diafragma": "6.3",
+      "iso": "100",
+      "brandpunt": "50"
     },
     {
       "foto": "/fotos/koe.jpg",
       "titel": "Grazen",
-      "highlight": true
+      "highlight": true,
+      "categorie": "Natuur",
+      "serie": "zwitserland",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/portret-3.jpg",
       "titel": "Portret III",
-      "highlight": true
+      "highlight": true,
+      "categorie": "Portret",
+      "serie": "",
+      "sluitertijd": "1/200",
+      "diafragma": "9",
+      "iso": "100",
+      "brandpunt": "43"
     },
     {
       "foto": "/fotos/uitstappen.jpg",
       "titel": "Uitstappen",
-      "highlight": true
+      "highlight": true,
+      "categorie": "Straat",
+      "serie": "in-beweging",
+      "sluitertijd": "1/3",
+      "diafragma": "5.6",
+      "iso": "160",
+      "brandpunt": "39"
     },
     {
       "foto": "/fotos/rust-in-de-bergen.jpg",
       "titel": "Rust in de bergen",
-      "highlight": true
+      "highlight": true,
+      "categorie": "Natuur",
+      "serie": "zwitserland",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/iedereen-op-telefoon.jpg",
       "titel": "Iedereen op de telefoon",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Straat",
+      "serie": "in-beweging",
+      "sluitertijd": "0.4",
+      "diafragma": "10",
+      "iso": "100",
+      "brandpunt": "16"
     },
     {
       "foto": "/fotos/trap.jpg",
       "titel": "Spitsuur op de trap",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Straat",
+      "serie": "in-beweging",
+      "sluitertijd": "5",
+      "diafragma": "13",
+      "iso": "100",
+      "brandpunt": "50"
     },
     {
       "foto": "/fotos/zebrapad.jpg",
       "titel": "Wachten bij het zebrapad",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Straat",
+      "serie": "in-beweging",
+      "sluitertijd": "1/8",
+      "diafragma": "22",
+      "iso": "100",
+      "brandpunt": "50"
     },
     {
       "foto": "/fotos/fietser.jpg",
       "titel": "Fietser in beweging",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Straat",
+      "serie": "in-beweging",
+      "sluitertijd": "1/15",
+      "diafragma": "6.3",
+      "iso": "100",
+      "brandpunt": "50"
     },
     {
       "foto": "/fotos/metro.jpg",
       "titel": "Rennend naar de metro",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Straat",
+      "serie": "in-beweging",
+      "sluitertijd": "0.4",
+      "diafragma": "14",
+      "iso": "100",
+      "brandpunt": "50"
     },
     {
       "foto": "/fotos/e-bike.jpg",
       "titel": "Door de stad",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Straat",
+      "serie": "in-beweging",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/koffer.jpg",
       "titel": "Vertrek",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Straat",
+      "serie": "in-beweging",
+      "sluitertijd": "1/20",
+      "diafragma": "13",
+      "iso": "640",
+      "brandpunt": "22"
     },
     {
       "foto": "/fotos/tankstation.jpg",
       "titel": "Tankstation",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Portret",
+      "serie": "",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/muurschildering.jpg",
       "titel": "Muurschildering",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Portret",
+      "serie": "",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/graffiti.jpg",
       "titel": "Graffiti",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Portret",
+      "serie": "",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/portret-1.jpg",
       "titel": "Portret I",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Portret",
+      "serie": "",
+      "sluitertijd": "1/200",
+      "diafragma": "9",
+      "iso": "100",
+      "brandpunt": "43"
     },
     {
       "foto": "/fotos/portret-2.jpg",
       "titel": "Portret II",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Portret",
+      "serie": "",
+      "sluitertijd": "1/200",
+      "diafragma": "9",
+      "iso": "100",
+      "brandpunt": "43"
     },
     {
       "foto": "/fotos/lichaam-nek.jpg",
       "titel": "Nek en schouder",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Lichaam",
+      "serie": "lichaam",
+      "sluitertijd": "1/50",
+      "diafragma": "9",
+      "iso": "100",
+      "brandpunt": "50"
     },
     {
       "foto": "/fotos/lichaam-rug.jpg",
       "titel": "Rug",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Lichaam",
+      "serie": "lichaam",
+      "sluitertijd": "1/60",
+      "diafragma": "9",
+      "iso": "100",
+      "brandpunt": "37"
     },
     {
       "foto": "/fotos/lichaam-schouder.jpg",
       "titel": "Schouderlijn",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Lichaam",
+      "serie": "lichaam",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/lichaam-schaduw.jpg",
       "titel": "In de schaduw",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Lichaam",
+      "serie": "lichaam",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/koeien-bergwand.jpg",
       "titel": "Koeien onder de bergwand",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Natuur",
+      "serie": "zwitserland",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/chalet.jpg",
       "titel": "Chalet",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Natuur",
+      "serie": "zwitserland",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/snelweg-zonsondergang.jpg",
       "titel": "Avondspits",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Straat",
+      "serie": "in-beweging",
+      "sluitertijd": "10",
+      "diafragma": "18",
+      "iso": "100",
+      "brandpunt": "50"
     },
     {
       "foto": "/fotos/tram-den-haag.jpg",
       "titel": "Tram tussen de torens",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Straat",
+      "serie": "",
+      "sluitertijd": "1/30",
+      "diafragma": "11",
+      "iso": "125",
+      "brandpunt": "19"
     },
     {
       "foto": "/fotos/hond-aan-boord.jpg",
       "titel": "Hond aan boord",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Reizen",
+      "serie": "",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/vuurtoren.jpg",
       "titel": "Vuurtoren",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Reizen",
+      "serie": "portugal",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/toren.jpg",
       "titel": "Toren",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Reizen",
+      "serie": "portugal",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/witte-muur.jpg",
       "titel": "Witte muur",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Reizen",
+      "serie": "portugal",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/terras-onder-de-plataan.jpg",
       "titel": "Terras onder de plataan",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Reizen",
+      "serie": "portugal",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/ananaskar.jpg",
       "titel": "Ananaskar",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Reizen",
+      "serie": "portugal",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/kustweg.jpg",
       "titel": "Kustweg",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Reizen",
+      "serie": "portugal",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/klif.jpg",
       "titel": "Klif aan zee",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Reizen",
+      "serie": "portugal",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/muzikant-aan-zee.jpg",
       "titel": "Muzikant aan zee",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Reizen",
+      "serie": "portugal",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/kus-aan-zee.jpg",
       "titel": "Kus aan zee",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Portret",
+      "serie": "portugal",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/cristo-rei.jpg",
       "titel": "Cristo Rei",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Reizen",
+      "serie": "portugal",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/zonsondergang-brug.jpg",
       "titel": "Zonsondergang bij de brug",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Reizen",
+      "serie": "portugal",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/ijskar.jpg",
       "titel": "IJskar",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Reizen",
+      "serie": "portugal",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/gitarist-plein.jpg",
       "titel": "Gitarist op het plein",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Reizen",
+      "serie": "portugal",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/steeg.jpg",
       "titel": "Schaduw in de steeg",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Reizen",
+      "serie": "portugal",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/meeuw.jpg",
       "titel": "Meeuw boven de gevel",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Reizen",
+      "serie": "portugal",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/jachthaven.jpg",
       "titel": "Jachthaven",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Reizen",
+      "serie": "portugal",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/wit-huis.jpg",
       "titel": "Wit huis",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Reizen",
+      "serie": "portugal",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/aan-het-water.jpg",
       "titel": "Aan het water",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Portret",
+      "serie": "portugal",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     },
     {
       "foto": "/fotos/rond-plein.jpg",
       "titel": "Rond plein",
-      "highlight": false
+      "highlight": false,
+      "categorie": "Reizen",
+      "serie": "portugal",
+      "sluitertijd": "",
+      "diafragma": "",
+      "iso": "",
+      "brandpunt": ""
     }
   ]
 }

@@ -4,36 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>So-Jen Renardus — Portfolio</title>
-<meta name="claude:search" content="Portfoliowebsite voor een fotograaf met een voorblad met naam en een langzaam draaiende 3D-carrousel van highlightfoto's. Daaronder een strak raster met alle foto's in gelijke blokken, een vergrootweergave per foto, een over-mij-sectie en contact. Donker, rustig ontwerp in de stijl van een fotografieportfolio.">
+<meta name="claude:search" content="Fotografieportfolio met een voorblad waarop een 3D-carrousel van highlights draait die je zelf kunt slepen, en een achtergrondgloed die meekleurt met de foto vooraan. Daaronder series, een filterbaar raster met alle foto's, een vergrootweergave met camera-instellingen, over mij en contact. Donker ontwerp met filmkorrel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0e0f11;--bg2:#ffffff08;--ink:#ecebe7;--mute:#9a9a96;--line:#2a2c30;--acc:#a9d2f0;--serif:"Instrument Serif",Georgia,serif}
+@property --glow{syntax:'<color>';inherits:true;initial-value:#1d2630}
+:root{color-scheme:dark;--bg:#0e0f11;--bg2:#ffffff08;--ink:#ecebe7;--mute:#9a9a96;--line:#2a2c30;--acc:#a9d2f0;--serif:"Instrument Serif",Georgia,serif;--glow:#1d2630;transition:--glow 1.4s ease}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 70%,#1d2630 0%,var(--bg) 60%)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 70%,var(--glow) 0%,var(--bg) 62%)}
+body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
 a{color:inherit}
 h2{font:400 clamp(36px,5vw,52px)/1.05 var(--serif);margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
 <style>
-nav{position:fixed;inset:0 0 auto;z-index:20;background:color-mix(in srgb,var(--bg) 75%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-nav .logo{font:400 clamp(22px,3vw,28px)/1 var(--serif);text-decoration:none;white-space:nowrap}
-nav ul{display:flex;gap:clamp(14px,3vw,32px);list-style:none;margin:0;padding:0}
+nav{position:fixed;inset:0 0 auto;z-index:20;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+nav .logo{font:400 clamp(20px,3vw,28px)/1 var(--serif);text-decoration:none;white-space:nowrap}
+nav ul{display:flex;gap:clamp(12px,2.6vw,32px);list-style:none;margin:0;padding:0}
 nav ul a{text-decoration:none;color:var(--mute);font-size:15px;padding:12px 0;transition:color .2s}
 nav ul a:hover{color:var(--ink)}
+@media(max-width:520px){nav .logo{font-size:17px}nav ul{gap:12px}nav ul a{font-size:13px}}
 </style>
 <nav>
   <div class="wrap">
     <a class="logo" href="#top" id="logo">So-Jen Renardus</a>
     <ul>
+      <li><a href="#series">Series</a></li>
       <li><a href="#werk">Werk</a></li>
       <li><a href="#over">Over mij</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -43,37 +49,64 @@ nav ul a:hover{color:var(--ink)}
 
 <style>
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:96px 0 40px;text-align:center;overflow:hidden}
-.hero h1{font:400 clamp(56px,9vw,124px)/.9 var(--serif);margin:0;letter-spacing:-.02em}
-.hero h1 span{display:block;font-style:italic;color:var(--acc);font-size:.55em;margin-top:.1em}
-.hero p{color:var(--mute);margin:14px 0 0;font-size:17px}
-.stage{--cw:clamp(130px,min(15vw,24vh),210px);width:100%;height:calc(var(--cw)*2.1);perspective:1400px;display:grid;place-items:center;margin-top:clamp(24px,5vh,56px)}
+.hero h1{font:400 clamp(52px,14vw,124px)/.9 var(--serif);margin:0;letter-spacing:-.02em}
+.hero h1 .l{display:inline-block;opacity:0;transform:translateY(.4em);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*45ms + .1s);white-space:pre}
+.hero h1 .ln{display:block}
+.hero h1 .ln+.ln{font-style:italic;color:var(--acc);font-size:.55em;margin-top:.1em}
+@keyframes up{to{opacity:1;transform:none}}
+.hero p{color:var(--mute);margin:14px 0 0;font-size:17px;opacity:0;animation:fade 1s .8s forwards}
+@keyframes fade{to{opacity:1}}
+.stage{--cw:clamp(130px,min(15vw,24vh),210px);width:100%;height:calc(var(--cw)*2.1);perspective:1400px;display:grid;place-items:center;margin-top:clamp(24px,5vh,56px);touch-action:pan-y;user-select:none;opacity:0;animation:fade 1.4s 1s forwards;cursor:grab}
+.stage.drag{cursor:grabbing}
 .tilt{transform-style:preserve-3d;transform:rotateX(-6deg)}
-.ring{position:relative;width:var(--cw);aspect-ratio:4/5;transform-style:preserve-3d;animation:spinY var(--dur,48s) linear infinite}
-.ring.x{animation-name:spinX}
-.stage:hover .ring{animation-play-state:paused}
+.ring{position:relative;width:var(--cw);aspect-ratio:4/5;transform-style:preserve-3d}
 .ring button{position:absolute;inset:0;padding:0;border:0;background:none;cursor:pointer;border-radius:6px;overflow:hidden;box-shadow:0 20px 50px #0008}
-.ring img{width:100%;height:100%;object-fit:cover;display:block}
-@keyframes spinY{to{transform:rotateY(-360deg)}}
-@keyframes spinX{to{transform:rotateX(360deg)}}
-.down{position:relative;z-index:2;margin-top:clamp(32px,6vh,64px);color:var(--mute);text-decoration:none;font-size:14px;padding:12px}
+.ring img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+.down{position:relative;z-index:2;margin-top:clamp(32px,6vh,64px);color:var(--mute);text-decoration:none;font-size:14px;padding:12px;opacity:0;animation:fade 1s 1.6s forwards}
 .down:hover{color:var(--acc)}
+.hint{color:var(--mute);font-size:12px;margin-top:18px;opacity:0;animation:fade 1s 2s forwards}
 </style>
 <header class="hero" id="top">
-  <h1 id="naam">So-Jen<span>Renardus</span></h1>
+  <h1 id="naam" aria-label="So-Jen Renardus"></h1>
   <p id="sub">Portfolio · fotografie</p>
   <div class="stage" id="stage"><div class="tilt"><div class="ring" id="ring"></div></div></div>
-  <a class="down" href="#werk">Bekijk al het werk ↓</a>
+  <span class="hint">Sleep om te draaien</span>
+  <a class="down" href="#series">Bekijk het werk ↓</a>
 </header>
 
 <style>
-#werk{padding:clamp(64px,10vw,120px) 0}
+#series{padding:clamp(64px,10vw,120px) 0 0}
 .head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:28px}
 .head span{color:var(--mute);font-size:14px}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.4vw,18px)}
+@media(max-width:900px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.scard span{padding:36px 12px 10px}.scard b{font-size:22px}.scard small{font-size:12px}}
+.scard{position:relative;display:block;aspect-ratio:3/4;border:0;padding:0;border-radius:4px;overflow:hidden;cursor:pointer;background:var(--bg2);text-align:left;color:#fff}
+.scard img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease,filter .8s}
+.scard:hover img{transform:scale(1.05);filter:brightness(.8)}
+.scard span{position:absolute;inset:auto 0 0;padding:48px 18px 16px;background:linear-gradient(transparent,#000c)}
+.scard b{display:block;font:400 30px/1 var(--serif)}
+.scard small{color:#ccc;font-size:13px}
+</style>
+<section id="series">
+  <div class="wrap">
+    <div class="head"><h2>Series</h2><span>Verhalen in beelden</span></div>
+    <div class="sgrid" id="sgrid"></div>
+  </div>
+</section>
+
+<style>
+#werk{padding:clamp(64px,10vw,120px) 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 24px}
+@media(max-width:600px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*clamp(16px,4vw,40px));padding-inline:clamp(16px,4vw,40px)}.chips::-webkit-scrollbar{display:none}.chips button{flex:none;padding:8px 14px;font-size:13px}}
+.chips button{font:500 14px Inter,sans-serif;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:99px;padding:10px 16px;min-height:44px;cursor:pointer;transition:.2s}
+.chips button:hover{color:var(--ink);border-color:var(--mute)}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#0e0f11}
 .grid{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:clamp(8px,1.2vw,16px)}
 @media(max-width:1000px){.grid{--cols:3!important}}
 @media(max-width:640px){.grid{--cols:2!important}}
-.grid button{display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;background:#ffffff0a;cursor:zoom-in;overflow:hidden;border-radius:4px;position:relative}
-.grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease,opacity .3s}
+.grid button{display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;background:var(--bg2);cursor:zoom-in;overflow:hidden;border-radius:4px;position:relative}
+.grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
 .grid button:hover img{transform:scale(1.04)}
 .grid button span{position:absolute;inset:auto 0 0;padding:28px 12px 10px;text-align:left;font-size:13px;color:#fff;background:linear-gradient(transparent,#000a);opacity:0;transition:opacity .3s}
 .grid button:hover span,.grid button:focus-visible span{opacity:1}
@@ -82,6 +115,7 @@ nav ul a:hover{color:var(--ink)}
 <section id="werk">
   <div class="wrap">
     <div class="head"><h2>Al het werk</h2><span id="count"></span></div>
+    <div class="chips" id="chips" role="group" aria-label="Filter op categorie"></div>
     <div class="grid" id="grid"></div>
     <p class="note" id="demoNote" hidden>Voorbeeldfoto's — vervang ze door je eigen werk.</p>
   </div>
@@ -97,8 +131,8 @@ nav ul a:hover{color:var(--ink)}
 </style>
 <section id="over">
   <div class="wrap">
-    <img id="portret" alt="Portret">
-    <div>
+    <img id="portret" alt="Portret" class="rv">
+    <div class="rv">
       <h2>Over mij</h2>
       <div id="overTekst"></div>
     </div>
@@ -108,14 +142,14 @@ nav ul a:hover{color:var(--ink)}
 <style>
 #contact{padding:clamp(64px,10vw,120px) 0 48px;text-align:center}
 #contact h2{font-size:clamp(44px,7vw,80px)}
-#contact .mail{display:inline-block;margin-top:20px;font:400 clamp(22px,3vw,32px)/1.2 var(--serif);color:var(--acc);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px}
+#contact .mail{display:inline-block;margin-top:20px;font:400 clamp(22px,3vw,32px)/1.2 var(--serif);color:var(--acc);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px;overflow-wrap:anywhere}
 .links{display:flex;justify-content:center;gap:24px;margin-top:28px;flex-wrap:wrap}
 .links a{color:var(--mute);text-decoration:none;padding:10px}
 .links a:hover{color:var(--ink)}
 footer{color:var(--mute);font-size:13px;text-align:center;padding:48px 16px 32px;border-top:1px solid var(--line);margin-top:72px}
 </style>
 <section id="contact">
-  <div class="wrap">
+  <div class="wrap rv">
     <h2>Laten we iets maken</h2>
     <a class="mail" id="mail" href="#"></a>
     <div class="links" id="links"></div>
@@ -124,122 +158,277 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:48px 16px 32px
 </section>
 
 <style>
-.lb{position:fixed;inset:0;z-index:50;background:#000e;display:none;align-items:center;justify-content:center;padding:56px 64px}
-.lb.open{display:flex}
+.sv{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;display:none}
+.sv.open{display:block;animation:fade .4s}
+.sv .bar{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.sv .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.sv .back{background:none;border:0;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;padding:12px 0;min-height:44px}
+.sv .back:hover{color:var(--acc)}
+.sv header{padding:clamp(40px,8vw,96px) 0 clamp(28px,4vw,48px)}
+.sv h2{font-size:clamp(52px,9vw,110px)}
+.sv header p{color:#cfcdc8;font-size:18px;max-width:60ch;margin:16px 0 0}
+.sv header small{color:var(--mute)}
+.cols{columns:3;column-gap:clamp(8px,1.2vw,16px);padding-bottom:80px}
+.cols button{display:block;width:100%;margin:0 0 clamp(8px,1.2vw,16px);padding:0;border:0;background:var(--bg2);border-radius:4px;overflow:hidden;cursor:zoom-in;break-inside:avoid}
+.cols img{width:100%;display:block;transition:transform .6s}
+.cols button:hover img{transform:scale(1.03)}
+@media(max-width:640px){.cols{columns:2}}
+</style>
+<div class="sv" id="sv" role="dialog" aria-modal="true" aria-labelledby="svTitle">
+  <div class="bar"><div class="wrap"><button class="back" id="svBack">← Terug</button><span id="svCount" style="color:var(--mute);font-size:14px"></span></div></div>
+  <div class="wrap">
+    <header><small>Serie</small><h2 id="svTitle"></h2><p id="svText"></p></header>
+    <div class="cols" id="svGrid"></div>
+  </div>
+</div>
+
+<style>
+.lb{margin:0;position:fixed;inset:0;z-index:50;background:#08090bf7;display:none;align-items:center;justify-content:center;padding:56px 64px 84px}
+.lb.open{display:flex;animation:fade .25s}
 .lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:2px}
 .lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid #fff3;background:#0006;color:#fff;font-size:22px;cursor:pointer}
 .lb button:hover{border-color:var(--acc);color:var(--acc)}
 .lb .x{top:12px;right:12px}.lb .p{left:10px;top:50%;translate:0 -50%}.lb .n{right:10px;top:50%;translate:0 -50%}
-.lb figcaption{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#ccc;font-size:14px}
-@media(max-width:600px){.lb{padding:64px 8px}.lb .p,.lb .n{top:auto;bottom:8px;translate:none}}
+.lb figcaption{position:absolute;bottom:16px;left:72px;right:72px;text-align:center;color:#ddd;font-size:14px}
+.lb figcaption small{display:block;color:var(--mute);font-size:12px;margin-top:4px;letter-spacing:.02em}
+@media(max-width:600px){.lb{padding:64px 8px 110px}.lb .p,.lb .n{top:auto;bottom:10px;translate:none}.lb figcaption{bottom:64px;left:12px;right:12px}}
 </style>
 <figure class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto vergroot">
   <img id="lbImg" alt="">
-  <figcaption id="lbCap"></figcaption>
+  <figcaption><span id="lbCap"></span><small id="lbExif"></small></figcaption>
   <button class="x" id="lbX" aria-label="Sluiten">×</button>
   <button class="p" id="lbP" aria-label="Vorige foto">‹</button>
   <button class="n" id="lbN" aria-label="Volgende foto">›</button>
 </figure>
 
+<style>
+#cur{position:fixed;left:0;top:0;z-index:70;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:1.5px solid #fff;pointer-events:none;mix-blend-mode:difference;display:none;place-items:center;font:600 11px Inter,sans-serif;color:#fff;transition:width .25s,height .25s,margin .25s,background .25s}
+#cur span{opacity:0;transition:opacity .2s}
+.fine #cur{display:grid}
+#cur.big{width:76px;height:76px;margin:-38px 0 0 -38px;background:#fff;color:#000}
+#cur.big span{opacity:1}
+.fine [data-i],.fine .stage,.fine .scard{cursor:none!important}
+</style>
+<div id="cur" aria-hidden="true"><span id="curT">Bekijk</span></div>
+
 <script>
 {
 /* ============================================================
-   Deze pagina leest twee bestanden:
-   - fotos.json         → al je foto's (titel, highlight)
-   - instellingen.json  → naam, teksten, kolommen, carrousel
-   Beide pas je aan via Pages CMS (app.pagescms.org).
+   Deze pagina leest drie bestanden die je via Pages CMS beheert:
+   fotos.json · series.json · instellingen.json
    Hieronder hoef je niets te veranderen.
    ============================================================ */
-const STANDAARD = {
-  naam: "So-Jen Renardus", ondertitel: "Portfolio · fotografie", kolommen: 4, draaitijd: 48, as: "y",
-  portret: "", over: "", email: "", instagram: "", vsco: ""
-};
+const STANDAARD = {naam:"So-Jen Renardus",ondertitel:"Portfolio · fotografie",kolommen:4,draaitijd:48,as:"y",camera:"",portret:"",over:"",email:"",instagram:"",vsco:""};
+const CATS = ["Straat","Portret","Lichaam","Natuur","Reizen"];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const pad = p => String(p || "").replace(/^\//, "");   // werkt ook op github.io/<repo>/
+const pad = p => String(p || "").replace(/^\//, "");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const RATIOS = ["3/2","2/3","4/5","16/9","2/3","3/2","4/5","1/1"];
-const PAL = [
-  ["#f6b27a","#c9566e","#3a2547","#1a1226"],["#9fd0ee","#e9d9c4","#5d7a6a","#2c3d36"],
-  ["#1b2a4a","#4a6fa5","#16223a","#0b1222"],["#f2d7a6","#d98f5c","#7a4a3a","#3b2420"],
-  ["#c9d6df","#8aa1b1","#4b5d6b","#263038"],["#ffd59e","#f08a5d","#6a2c70","#2e1437"],
-  ["#d7e8d1","#9cc5a1","#49796b","#1f3b33"],["#2d1e3e","#a35d8a","#3d2552","#1b1028"]
-];
+const PAL = [["#f6b27a","#c9566e","#3a2547","#1a1226"],["#9fd0ee","#e9d9c4","#5d7a6a","#2c3d36"],["#1b2a4a","#4a6fa5","#16223a","#0b1222"],["#f2d7a6","#d98f5c","#7a4a3a","#3b2420"],["#c9d6df","#8aa1b1","#4b5d6b","#263038"],["#ffd59e","#f08a5d","#6a2c70","#2e1437"]];
 function fake(i, ratio) {
-  const [a, b] = ratio.split("/").map(Number), W = 900, H = Math.round(W * b / a);
-  const p = PAL[i % PAL.length], s = ((i * 37) % 100) / 100;
-  const h1 = `M0 ${H*.68} Q${W*.3} ${H*(.5+s*.12)} ${W*.6} ${H*.66} T${W} ${H*.6} V${H} H0Z`;
-  const h2 = `M0 ${H*.8} Q${W*.4} ${H*(.7+s*.08)} ${W*.75} ${H*.82} T${W} ${H*.76} V${H} H0Z`;
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${W} ${H}'><defs><linearGradient id='g' x2='0' y2='1'><stop offset='0' stop-color='${p[0]}'/><stop offset='1' stop-color='${p[1]}'/></linearGradient></defs><rect width='100%' height='100%' fill='url(#g)'/><circle cx='${W*(.2+s*.6)}' cy='${H*.42}' r='${Math.min(W,H)*.09}' fill='#fff' opacity='.6'/><path d='${h1}' fill='${p[2]}'/><path d='${h2}' fill='${p[3]}'/></svg>`;
+  const [a, b] = ratio.split("/").map(Number), W = 900, H = Math.round(W*b/a), p = PAL[i%PAL.length], s = ((i*37)%100)/100;
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${W} ${H}'><defs><linearGradient id='g' x2='0' y2='1'><stop offset='0' stop-color='${p[0]}'/><stop offset='1' stop-color='${p[1]}'/></linearGradient></defs><rect width='100%' height='100%' fill='url(#g)'/><circle cx='${W*(.2+s*.6)}' cy='${H*.42}' r='${Math.min(W,H)*.09}' fill='#fff' opacity='.6'/><path d='M0 ${H*.68} Q${W*.3} ${H*(.5+s*.12)} ${W*.6} ${H*.66} T${W} ${H*.6} V${H} H0Z' fill='${p[2]}'/><path d='M0 ${H*.8} Q${W*.4} ${H*(.7+s*.08)} ${W*.75} ${H*.82} T${W} ${H*.76} V${H} H0Z' fill='${p[3]}'/></svg>`;
   return "data:image/svg+xml," + encodeURIComponent(svg);
 }
-const laad = f => fetch(f, {cache: "no-store"}).then(r => r.ok ? r.json() : null).catch(() => null);
+const laad = f => fetch(f, {cache:"no-store"}).then(r => r.ok ? r.json() : null).catch(() => null);
 
-let PHOTOS = [], cur = 0;
+let C = STANDAARD, PHOTOS = [], SERIES = [], filter = "Alles";
+let view = [], cur = 0;
 
-function render(cfg, data) {
-  const C = {...STANDAARD, ...(cfg || {})};
+/* ---------- Lightbox ---------- */
+function exifLine(f) {
+  const d = [f.sluitertijd && f.sluitertijd + " s", f.diafragma && "f/" + f.diafragma, f.iso && "ISO " + f.iso, f.brandpunt && f.brandpunt + " mm"].filter(Boolean);
+  return d.length ? (C.camera ? C.camera + " · " : "") + d.join(" · ") : "";
+}
+function show(k) {
+  cur = (k + view.length) % view.length; const f = PHOTOS[view[cur]];
+  $("lbImg").src = f.url; $("lbImg").alt = f.titel || "";
+  $("lbCap").textContent = f.titel || ""; $("lbExif").textContent = exifLine(f);
+}
+function openLb(list, i) {
+  view = list; show(Math.max(0, list.indexOf(i)));
+  $("lb").classList.add("open"); document.body.style.overflow = "hidden"; $("lbX").focus();
+}
+function closeLb() { $("lb").classList.remove("open"); if (!$("sv").classList.contains("open")) document.body.style.overflow = ""; }
+$("lbX").onclick = closeLb; $("lbP").onclick = () => show(cur - 1); $("lbN").onclick = () => show(cur + 1);
+$("lb").addEventListener("click", e => { if (e.target.id === "lb") closeLb(); });
+let tx = null;
+$("lb").addEventListener("touchstart", e => tx = e.touches[0].clientX, {passive:true});
+$("lb").addEventListener("touchend", e => { if (tx == null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) show(cur + (d < 0 ? 1 : -1)); tx = null; });
+document.addEventListener("keydown", e => {
+  if ($("lb").classList.contains("open")) {
+    if (e.key === "Escape") closeLb(); if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1);
+  } else if (e.key === "Escape" && $("sv").classList.contains("open")) closeSerie();
+});
+
+/* ---------- Raster + filters ---------- */
+const shown = () => PHOTOS.map((f, i) => i).filter(i => filter === "Alles" || PHOTOS[i].categorie === filter);
+const tile = i => { const f = PHOTOS[i]; return `<button class="rv" data-i="${i}" aria-label="Open ${esc(f.titel)}"><img src="${esc(f.url)}" alt="${esc(f.titel)}" loading="lazy" decoding="async"><span>${esc(f.titel)}</span></button>`; };
+function renderGrid() {
+  const list = shown();
+  $("grid").innerHTML = list.map(tile).join("");
+  $("count").textContent = list.length + (list.length === 1 ? " foto" : " foto's");
+  [...$("chips").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.c === filter));
+  observe($("grid"));
+}
+$("chips").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (b) { filter = b.dataset.c; renderGrid(); } });
+$("grid").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) openLb(shown(), +b.dataset.i); });
+
+/* ---------- Binnenvloeien bij scrollen ---------- */
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+}), {rootMargin:"0px 0px -8% 0px"}) : null;
+function observe(root) {
+  const cols = getComputedStyle(root).gridTemplateColumns.split(" ").length || 1;
+  root.querySelectorAll(".rv:not(.in)").forEach((el, k) => {
+    el.style.transitionDelay = (k % cols) * 70 + "ms";
+    io ? io.observe(el) : el.classList.add("in");
+  });
+}
+document.querySelectorAll("#over .rv, #contact .rv").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+
+/* ---------- Series ---------- */
+const inSerie = slug => PHOTOS.map((f, i) => i).filter(i => PHOTOS[i].serie === slug);
+function renderSeries() {
+  const list = SERIES.filter(s => inSerie(s.slug).length);
+  $("series").hidden = !list.length;
+  $("sgrid").innerHTML = list.map(s => {
+    const ids = inSerie(s.slug), cover = s.omslag ? pad(s.omslag) : PHOTOS[ids[0]].url;
+    return `<button class="scard rv" data-s="${esc(s.slug)}" aria-label="Open serie ${esc(s.titel)}"><img src="${esc(cover)}" alt="" loading="lazy"><span><b>${esc(s.titel)}</b><small>${ids.length} foto's</small></span></button>`;
+  }).join("");
+  observe($("sgrid"));
+}
+$("sgrid").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (b) location.hash = "serie-" + b.dataset.s; });
+function openSerie(slug) {
+  const s = SERIES.find(x => x.slug === slug); if (!s) return;
+  const ids = inSerie(slug);
+  $("svTitle").textContent = s.titel; $("svText").textContent = s.tekst || "";
+  $("svCount").textContent = ids.length + " foto's";
+  $("svGrid").innerHTML = ids.map(i => `<button data-i="${i}" aria-label="Open ${esc(PHOTOS[i].titel)}"><img src="${esc(PHOTOS[i].url)}" alt="${esc(PHOTOS[i].titel)}" loading="lazy"></button>`).join("");
+  $("sv").classList.add("open"); $("sv").scrollTop = 0; document.body.style.overflow = "hidden"; $("svBack").focus();
+}
+function closeSerie() { if (location.hash.startsWith("#serie-")) location.hash = "series"; }
+$("svBack").onclick = closeSerie;
+$("svGrid").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) openLb(inSerie(PHOTOS[+b.dataset.i].serie), +b.dataset.i); });
+function route() {
+  const h = location.hash.slice(1);
+  if (h.startsWith("serie-")) openSerie(h.slice(6));
+  else if ($("sv").classList.contains("open")) { $("sv").classList.remove("open"); document.body.style.overflow = ""; }
+}
+addEventListener("hashchange", route);
+
+/* ---------- Carrousel: zelf draaien + meekleurende gloed ---------- */
+function carousel(hl) {
+  const ring = $("ring"), stage = $("stage"), axisX = C.as === "x", n = hl.length;
+  if (!n) { stage.hidden = true; return; }
+  ring.innerHTML = hl.map(i => `<button data-i="${i}" aria-label="Open ${esc(PHOTOS[i].titel)}"><img src="${esc(PHOTOS[i].url)}" alt="${esc(PHOTOS[i].titel)}" draggable="false"></button>`).join("");
+  const step = 360 / n, auto = 360 / (C.draaitijd || 48), cards = [...ring.children], colors = [];
+  let angle = 0, vel = 0, drag = false, moved = 0, lx = 0, last = performance.now(), hover = false, front = -1;
+  const layout = () => {
+    const size = axisX ? ring.offsetHeight : ring.offsetWidth;
+    const r = Math.round((size / 2) / Math.tan(Math.PI / Math.max(n, 3)) + size * .18);
+    cards.forEach((el, k) => el.style.transform = `${axisX ? "rotateX" : "rotateY"}(${k*step}deg) translateZ(${r}px)`);
+    stage.style.perspective = r * 3.2 + "px";
+  };
+  const ro = new ResizeObserver(layout); ro.observe(ring);
+  cards.forEach((el, k) => {
+    const img = el.querySelector("img");
+    const pick = () => { colors[k] = tint(img); if (k === front) setGlow(k); };
+    img.complete ? pick() : img.addEventListener("load", pick, {once:true});
+  });
+  function setGlow(k) { if (colors[k]) document.documentElement.style.setProperty("--glow", colors[k]); }
+  function frame(t) {
+    const dt = Math.min(.05, (t - last) / 1000); last = t;
+    if (!drag) {
+      if (!reduce) angle -= auto * dt * (hover ? .25 : 1);
+      angle += vel * dt; vel *= Math.pow(.92, dt * 60);
+    }
+    ring.style.transform = `${axisX ? "rotateX" : "rotateY"}(${angle}deg)`;
+    const f = ((Math.round(-angle / step) % n) + n) % n;
+    if (f !== front) { front = f; setGlow(f); }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  stage.addEventListener("pointerenter", () => hover = true);
+  stage.addEventListener("pointerleave", () => hover = false);
+  stage.addEventListener("pointerdown", e => { drag = true; moved = 0; lx = axisX ? e.clientY : e.clientX; vel = 0; stage.setPointerCapture(e.pointerId); stage.classList.add("drag"); });
+  stage.addEventListener("pointermove", e => {
+    if (!drag) return; const p = axisX ? e.clientY : e.clientX, d = p - lx; lx = p; moved += Math.abs(d);
+    const da = d * .35 * (axisX ? -1 : 1); angle += da; vel = da * 40;
+  });
+  const end = e => {
+    if (!drag) return; drag = false; stage.classList.remove("drag");
+    if (moved < 6) { const el = document.elementFromPoint(e.clientX, e.clientY)?.closest("[data-i]"); if (el) openLb(hl, +el.dataset.i); }
+  };
+  stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", () => { drag = false; stage.classList.remove("drag"); });
+  ring.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { const b = e.target.closest("[data-i]"); if (b) { e.preventDefault(); openLb(hl, +b.dataset.i); } } });
+}
+function tint(img) {
+  try {
+    const c = document.createElement("canvas"); c.width = c.height = 12;
+    const x = c.getContext("2d"); x.drawImage(img, 0, 0, 12, 12);
+    const d = x.getImageData(0, 0, 12, 12).data; let r = 0, g = 0, b = 0;
+    for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i+1]; b += d[i+2]; }
+    const m = d.length / 4; r /= m * 255; g /= m * 255; b /= m * 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, s = mx === mn ? 0 : (mx - mn) / (1 - Math.abs(2 * l - 1));
+    if (s < .1) return "#1d2630";
+    let h = mx === r ? ((g - b) / (mx - mn)) % 6 : mx === g ? (b - r) / (mx - mn) + 2 : (r - g) / (mx - mn) + 4;
+    h = Math.round(h * 60 + 360) % 360;
+    return `hsl(${h} ${Math.round(Math.min(s * 1.3, .55) * 100)}% 20%)`;
+  } catch (e) { return "#1d2630"; }
+}
+
+/* ---------- Eigen cursor ---------- */
+if (matchMedia("(pointer: fine)").matches && !reduce) {
+  document.documentElement.classList.add("fine");
+  const c = $("cur"); let mx = -100, my = -100, x = -100, y = -100;
+  addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; });
+  addEventListener("mouseover", e => {
+    const onStage = e.target.closest(".stage"), onPic = e.target.closest("[data-i],.scard");
+    c.classList.toggle("big", !!(onStage || onPic));
+    $("curT").textContent = onStage ? "Sleep" : e.target.closest(".scard") ? "Open" : "Bekijk";
+  });
+  (function loop() { x += (mx - x) * .22; y += (my - y) * .22; c.style.transform = `translate(${x}px,${y}px)`; requestAnimationFrame(loop); })();
+}
+
+/* ---------- Alles opbouwen ---------- */
+function render(cfg, data, ser) {
+  C = {...STANDAARD, ...(cfg || {})};
   PHOTOS = (data?.fotos || []).filter(f => f && (f.foto || f.titel));
+  SERIES = (ser?.series || []).filter(s => s && s.slug);
   let demo = false;
   PHOTOS.forEach((f, i) => { f.url = f.foto ? pad(f.foto) : (demo = true, fake(i, RATIOS[i % RATIOS.length])); });
   $("demoNote").hidden = !demo;
 
-  /* Naam en teksten */
   const naam = String(C.naam).trim(), k = naam.lastIndexOf(" ");
-  $("naam").innerHTML = k > 0 ? `${esc(naam.slice(0, k))}<span>${esc(naam.slice(k + 1))}</span>` : esc(naam);
-  $("logo").textContent = naam;
-  document.title = naam + " — Portfolio";
+  const parts = k > 0 ? [naam.slice(0, k), naam.slice(k + 1)] : [naam];
+  let n = 0;
+  $("naam").innerHTML = parts.map(p => `<span class="ln">${[...p].map(ch => `<span class="l" style="--i:${n++}">${esc(ch)}</span>`).join("")}</span>`).join("");
+  $("naam").setAttribute("aria-label", naam);
+  $("logo").textContent = naam; document.title = naam + " — Portfolio";
   $("sub").textContent = C.ondertitel;
   $("overTekst").innerHTML = String(C.over).split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join("");
-  $("portret").src = C.portret ? pad(C.portret) : fake(5, "4/5");
-  $("portret").alt = "Portret van " + naam;
+  $("portret").src = C.portret ? pad(C.portret) : fake(5, "4/5"); $("portret").alt = "Portret van " + naam;
   $("mail").textContent = C.email; $("mail").href = "mailto:" + C.email; $("mail").hidden = !C.email;
-  $("links").innerHTML = [["VSCO", C.vsco], ["Instagram", C.instagram]]
-    .filter(l => l[1]).map(([t, u]) => `<a href="${esc(u)}">${t}</a>`).join("");
+  $("links").innerHTML = [["VSCO", C.vsco], ["Instagram", C.instagram]].filter(l => l[1]).map(([t, u]) => `<a href="${esc(u)}">${t}</a>`).join("");
   $("foot").textContent = `© ${new Date().getFullYear()} ${naam} · Alle foto's zijn auteursrechtelijk beschermd`;
 
-  /* Raster */
-  const grid = $("grid");
-  grid.style.setProperty("--cols", C.kolommen || 4);
-  grid.innerHTML = PHOTOS.map((f, i) =>
-    `<button data-i="${i}" aria-label="Open ${esc(f.titel)}"><img src="${esc(f.url)}" alt="${esc(f.titel)}" loading="lazy"><span>${esc(f.titel)}</span></button>`).join("");
-  $("count").textContent = PHOTOS.length + (PHOTOS.length === 1 ? " foto" : " foto's");
+  const present = CATS.filter(c => PHOTOS.some(f => f.categorie === c));
+  $("chips").hidden = present.length < 2;
+  $("chips").innerHTML = ["Alles", ...present].map(c => `<button data-c="${c}" aria-pressed="false">${c}</button>`).join("");
+  $("grid").style.setProperty("--cols", C.kolommen || 4);
+  renderGrid(); renderSeries();
 
-  /* Carrousel */
-  const ring = $("ring"), axisX = C.as === "x";
-  let hl = PHOTOS.map((f, i) => ({...f, i})).filter(f => f.highlight);
-  if (hl.length < 3) hl = PHOTOS.map((f, i) => ({...f, i})).slice(0, 8);
-  ring.classList.toggle("x", axisX);
-  ring.style.setProperty("--dur", (C.draaitijd || 48) + "s");
-  ring.innerHTML = hl.map(f => `<button data-i="${f.i}" aria-label="Open ${esc(f.titel)}"><img src="${esc(f.url)}" alt="${esc(f.titel)}"></button>`).join("");
-  const layout = () => {
-    const n = hl.length; if (!n) return;
-    const step = 360 / n, size = axisX ? ring.offsetHeight : ring.offsetWidth;
-    const r = Math.round((size / 2) / Math.tan(Math.PI / Math.max(n, 3)) + size * .18);
-    [...ring.children].forEach((el, k) => el.style.transform =
-      `${axisX ? "rotateX" : "rotateY"}(${axisX ? -k*step : k*step}deg) translateZ(${r}px)`);
-    $("stage").style.perspective = (r * 3.2) + "px";
-  };
-  const ro = new ResizeObserver(layout); ro.observe(ring);
+  let hl = PHOTOS.map((f, i) => i).filter(i => PHOTOS[i].highlight);
+  if (hl.length < 3) hl = PHOTOS.map((f, i) => i).slice(0, 8);
+  carousel(hl);
+  route();
 }
 
-/* Vergroten */
-const show = i => { cur = (i + PHOTOS.length) % PHOTOS.length; const f = PHOTOS[cur];
-  $("lbImg").src = f.url; $("lbImg").alt = f.titel || ""; $("lbCap").textContent = f.titel || ""; };
-const open = i => { show(i); $("lb").classList.add("open"); document.body.style.overflow = "hidden"; $("lbX").focus(); };
-const close = () => { $("lb").classList.remove("open"); document.body.style.overflow = ""; };
-document.addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) open(+b.dataset.i); });
-$("lbX").onclick = close; $("lbP").onclick = () => show(cur - 1); $("lbN").onclick = () => show(cur + 1);
-$("lb").addEventListener("click", e => { if (e.target.id === "lb") close(); });
-document.addEventListener("keydown", e => {
-  if (!$("lb").classList.contains("open")) return;
-  if (e.key === "Escape") close(); if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1);
-});
-
-/* Reserve als de JSON-bestanden niet laden (bijv. in een preview) */
-const RESERVE_CFG = {"naam": "So-Jen Renardus", "ondertitel": "Portfolio · fotografie", "kolommen": 4, "draaitijd": 48, "as": "y", "portret": "", "over": "Ik ben So-Jen, fotograaf uit Gouda. Ik zoek het licht op in alledaagse plekken: straten in de schemering, mensen die even niet opletten en landschappen die stil worden als de zon zakt.\n\nIk werk graag samen aan portretten, evenementen en vrije projecten. Heb je een idee? Stuur me een bericht.", "email": "hallo@sojen.nl", "instagram": "https://www.instagram.com/", "vsco": "https://so-jen-renardus.vsco.site/"};
-const RESERVE_FOTOS = {"fotos": [{"foto": "", "titel": "Avondlicht over de polder", "highlight": true}, {"foto": "", "titel": "Wachten op de tram", "highlight": true}, {"foto": "", "titel": "Markt in de ochtend", "highlight": false}, {"foto": "", "titel": "Zuidkust", "highlight": true}, {"foto": "", "titel": "Portret van Mila", "highlight": true}, {"foto": "", "titel": "Grachten bij nacht", "highlight": false}, {"foto": "", "titel": "Mist in het bos", "highlight": true}, {"foto": "", "titel": "Fietsenrek", "highlight": false}, {"foto": "", "titel": "Duinpad", "highlight": true}, {"foto": "", "titel": "Station, 06:12", "highlight": false}, {"foto": "", "titel": "Kade", "highlight": true}, {"foto": "", "titel": "Zondagmiddag", "highlight": false}, {"foto": "", "titel": "Molen in tegenlicht", "highlight": true}, {"foto": "", "titel": "Regen op het raam", "highlight": false}, {"foto": "", "titel": "Haven", "highlight": false}, {"foto": "", "titel": "Straatmuzikant", "highlight": false}]};
-Promise.all([laad("instellingen.json"), laad("fotos.json")])
-  .then(([c, d]) => render(c || RESERVE_CFG, d?.fotos?.length ? d : RESERVE_FOTOS));
+const RESERVE_FOTOS = {fotos: ["Avondlicht","Wachten op de tram","Markt","Zuidkust","Portret","Grachten","Mist","Duinpad"].map((t, i) => ({titel:t, highlight:i % 2 === 0, categorie:CATS[i % 5]}))};
+Promise.all([laad("instellingen.json"), laad("fotos.json"), laad("series.json")])
+  .then(([c, d, s]) => render(c, d?.fotos?.length ? d : RESERVE_FOTOS, s));
 }
 </script>
 </body>
