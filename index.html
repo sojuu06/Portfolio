@@ -8,10 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0e0f11;--bg2:#16181b;--ink:#ecebe7;--mute:#9a9a96;--line:#2a2c30;--acc:#a9d2f0;--serif:"Instrument Serif",Georgia,serif}
+:root{color-scheme:dark;--bg:#0e0f11;--bg2:#ffffff08;--ink:#ecebe7;--mute:#9a9a96;--line:#2a2c30;--acc:#a9d2f0;--serif:"Instrument Serif",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 70%,#1d2630 0%,var(--bg) 60%)}
 a{color:inherit}
 h2{font:400 clamp(36px,5vw,52px)/1.05 var(--serif);margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
@@ -41,11 +42,11 @@ nav ul a:hover{color:var(--ink)}
 </nav>
 
 <style>
-.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:96px 0 40px;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#1d2630 0%,var(--bg) 60%)}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:96px 0 40px;text-align:center;overflow:hidden}
 .hero h1{font:400 clamp(56px,9vw,124px)/.9 var(--serif);margin:0;letter-spacing:-.02em}
 .hero h1 span{display:block;font-style:italic;color:var(--acc);font-size:.55em;margin-top:.1em}
 .hero p{color:var(--mute);margin:14px 0 0;font-size:17px}
-.stage{--cw:clamp(140px,19vw,240px);width:100%;height:calc(var(--cw)*1.75);perspective:1400px;display:grid;place-items:center;margin-top:clamp(24px,5vh,56px)}
+.stage{--cw:clamp(130px,min(15vw,24vh),210px);width:100%;height:calc(var(--cw)*2.1);perspective:1400px;display:grid;place-items:center;margin-top:clamp(24px,5vh,56px)}
 .tilt{transform-style:preserve-3d;transform:rotateX(-6deg)}
 .ring{position:relative;width:var(--cw);aspect-ratio:4/5;transform-style:preserve-3d;animation:spinY var(--dur,48s) linear infinite}
 .ring.x{animation-name:spinX}
@@ -54,7 +55,7 @@ nav ul a:hover{color:var(--ink)}
 .ring img{width:100%;height:100%;object-fit:cover;display:block}
 @keyframes spinY{to{transform:rotateY(-360deg)}}
 @keyframes spinX{to{transform:rotateX(360deg)}}
-.down{margin-top:28px;color:var(--mute);text-decoration:none;font-size:14px;padding:12px}
+.down{position:relative;z-index:2;margin-top:clamp(32px,6vh,64px);color:var(--mute);text-decoration:none;font-size:14px;padding:12px}
 .down:hover{color:var(--acc)}
 </style>
 <header class="hero" id="top">
@@ -71,7 +72,7 @@ nav ul a:hover{color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:clamp(8px,1.2vw,16px)}
 @media(max-width:1000px){.grid{--cols:3!important}}
 @media(max-width:640px){.grid{--cols:2!important}}
-.grid button{display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;background:var(--bg2);cursor:zoom-in;overflow:hidden;border-radius:4px;position:relative}
+.grid button{display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;background:#ffffff0a;cursor:zoom-in;overflow:hidden;border-radius:4px;position:relative}
 .grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease,opacity .3s}
 .grid button:hover img{transform:scale(1.04)}
 .grid button span{position:absolute;inset:auto 0 0;padding:28px 12px 10px;text-align:left;font-size:13px;color:#fff;background:linear-gradient(transparent,#000a);opacity:0;transition:opacity .3s}
@@ -234,7 +235,11 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") close(); if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1);
 });
 
-Promise.all([laad("instellingen.json"), laad("fotos.json")]).then(([c, d]) => render(c, d));
+/* Reserve als de JSON-bestanden niet laden (bijv. in een preview) */
+const RESERVE_CFG = {"naam": "So-Jen Renardus", "ondertitel": "Portfolio · fotografie", "kolommen": 4, "draaitijd": 48, "as": "y", "portret": "", "over": "Ik ben So-Jen, fotograaf uit Gouda. Ik zoek het licht op in alledaagse plekken: straten in de schemering, mensen die even niet opletten en landschappen die stil worden als de zon zakt.\n\nIk werk graag samen aan portretten, evenementen en vrije projecten. Heb je een idee? Stuur me een bericht.", "email": "hallo@sojen.nl", "instagram": "https://www.instagram.com/", "vsco": "https://so-jen-renardus.vsco.site/"};
+const RESERVE_FOTOS = {"fotos": [{"foto": "", "titel": "Avondlicht over de polder", "highlight": true}, {"foto": "", "titel": "Wachten op de tram", "highlight": true}, {"foto": "", "titel": "Markt in de ochtend", "highlight": false}, {"foto": "", "titel": "Zuidkust", "highlight": true}, {"foto": "", "titel": "Portret van Mila", "highlight": true}, {"foto": "", "titel": "Grachten bij nacht", "highlight": false}, {"foto": "", "titel": "Mist in het bos", "highlight": true}, {"foto": "", "titel": "Fietsenrek", "highlight": false}, {"foto": "", "titel": "Duinpad", "highlight": true}, {"foto": "", "titel": "Station, 06:12", "highlight": false}, {"foto": "", "titel": "Kade", "highlight": true}, {"foto": "", "titel": "Zondagmiddag", "highlight": false}, {"foto": "", "titel": "Molen in tegenlicht", "highlight": true}, {"foto": "", "titel": "Regen op het raam", "highlight": false}, {"foto": "", "titel": "Haven", "highlight": false}, {"foto": "", "titel": "Straatmuzikant", "highlight": false}]};
+Promise.all([laad("instellingen.json"), laad("fotos.json")])
+  .then(([c, d]) => render(c || RESERVE_CFG, d?.fotos?.length ? d : RESERVE_FOTOS));
 }
 </script>
 </body>
