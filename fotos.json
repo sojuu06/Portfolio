@@ -2,67 +2,257 @@
   "fotos": [
     {
       "foto": "/fotos/DSC02880.jpg",
-      "titel": "Avondlicht over de polder",
+      "titel": "Boog",
       "highlight": true
     },
     {
-      "titel": "Wachten op de tram",
+      "foto": "/fotos/centraal-station.jpg",
+      "titel": "Centraal Station",
       "highlight": true
     },
     {
-      "titel": "Markt in de ochtend",
+      "foto": "/fotos/bergmeer.jpg",
+      "titel": "Bergmeer",
+      "highlight": true
+    },
+    {
+      "foto": "/fotos/twee-mannen.jpg",
+      "titel": "Twee mannen op het zebrapad",
+      "highlight": true
+    },
+    {
+      "foto": "/fotos/stilstaan.jpg",
+      "titel": "Stilstaan in de stad",
+      "highlight": true
+    },
+    {
+      "foto": "/fotos/snelweg-nacht.jpg",
+      "titel": "Lichtsporen op de snelweg",
+      "highlight": true
+    },
+    {
+      "foto": "/fotos/lichaam-druppels.jpg",
+      "titel": "Druppels",
+      "highlight": true
+    },
+    {
+      "foto": "/fotos/koe.jpg",
+      "titel": "Grazen",
+      "highlight": true
+    },
+    {
+      "foto": "/fotos/portret-3.jpg",
+      "titel": "Portret III",
+      "highlight": true
+    },
+    {
+      "foto": "/fotos/uitstappen.jpg",
+      "titel": "Uitstappen",
+      "highlight": true
+    },
+    {
+      "foto": "/fotos/rust-in-de-bergen.jpg",
+      "titel": "Rust in de bergen",
+      "highlight": true
+    },
+    {
+      "foto": "/fotos/iedereen-op-telefoon.jpg",
+      "titel": "Iedereen op de telefoon",
       "highlight": false
     },
     {
-      "titel": "Zuidkust",
-      "highlight": true
-    },
-    {
-      "titel": "Portret van Mila",
-      "highlight": true
-    },
-    {
-      "titel": "Grachten bij nacht",
+      "foto": "/fotos/trap.jpg",
+      "titel": "Spitsuur op de trap",
       "highlight": false
     },
     {
-      "titel": "Mist in het bos",
-      "highlight": true
-    },
-    {
-      "titel": "Fietsenrek",
+      "foto": "/fotos/zebrapad.jpg",
+      "titel": "Wachten bij het zebrapad",
       "highlight": false
     },
     {
-      "titel": "Duinpad",
-      "highlight": true
-    },
-    {
-      "titel": "Station, 06:12",
+      "foto": "/fotos/fietser.jpg",
+      "titel": "Fietser in beweging",
       "highlight": false
     },
     {
-      "titel": "Kade",
-      "highlight": true
-    },
-    {
-      "titel": "Zondagmiddag",
+      "foto": "/fotos/metro.jpg",
+      "titel": "Rennend naar de metro",
       "highlight": false
     },
     {
-      "titel": "Molen in tegenlicht",
-      "highlight": true
-    },
-    {
-      "titel": "Regen op het raam",
+      "foto": "/fotos/e-bike.jpg",
+      "titel": "Door de stad",
       "highlight": false
     },
     {
-      "titel": "Haven",
+      "foto": "/fotos/koffer.jpg",
+      "titel": "Vertrek",
       "highlight": false
     },
     {
-      "titel": "Straatmuzikant",
+      "foto": "/fotos/tankstation.jpg",
+      "titel": "Tankstation",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/muurschildering.jpg",
+      "titel": "Muurschildering",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/graffiti.jpg",
+      "titel": "Graffiti",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/portret-1.jpg",
+      "titel": "Portret I",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/portret-2.jpg",
+      "titel": "Portret II",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/lichaam-nek.jpg",
+      "titel": "Nek en schouder",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/lichaam-rug.jpg",
+      "titel": "Rug",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/lichaam-schouder.jpg",
+      "titel": "Schouderlijn",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/lichaam-schaduw.jpg",
+      "titel": "In de schaduw",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/koeien-bergwand.jpg",
+      "titel": "Koeien onder de bergwand",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/chalet.jpg",
+      "titel": "Chalet",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/snelweg-zonsondergang.jpg",
+      "titel": "Avondspits",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/tram-den-haag.jpg",
+      "titel": "Tram tussen de torens",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/hond-aan-boord.jpg",
+      "titel": "Hond aan boord",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/vuurtoren.jpg",
+      "titel": "Vuurtoren",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/toren.jpg",
+      "titel": "Toren",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/witte-muur.jpg",
+      "titel": "Witte muur",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/terras-onder-de-plataan.jpg",
+      "titel": "Terras onder de plataan",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/ananaskar.jpg",
+      "titel": "Ananaskar",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/kustweg.jpg",
+      "titel": "Kustweg",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/klif.jpg",
+      "titel": "Klif aan zee",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/muzikant-aan-zee.jpg",
+      "titel": "Muzikant aan zee",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/kus-aan-zee.jpg",
+      "titel": "Kus aan zee",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/cristo-rei.jpg",
+      "titel": "Cristo Rei",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/zonsondergang-brug.jpg",
+      "titel": "Zonsondergang bij de brug",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/ijskar.jpg",
+      "titel": "IJskar",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/gitarist-plein.jpg",
+      "titel": "Gitarist op het plein",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/steeg.jpg",
+      "titel": "Schaduw in de steeg",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/meeuw.jpg",
+      "titel": "Meeuw boven de gevel",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/jachthaven.jpg",
+      "titel": "Jachthaven",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/wit-huis.jpg",
+      "titel": "Wit huis",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/aan-het-water.jpg",
+      "titel": "Aan het water",
+      "highlight": false
+    },
+    {
+      "foto": "/fotos/rond-plein.jpg",
+      "titel": "Rond plein",
       "highlight": false
     }
   ]
