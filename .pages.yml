@@ -18,7 +18,10 @@ content:
             label: Foto
             type: image
           - name: titel
-            label: Titel
+            label: Titel (Nederlands)
+            type: string
+          - name: titel_en
+            label: Titel (Engels)
             type: string
           - name: highlight
             label: Laten draaien op het voorblad
@@ -65,10 +68,16 @@ content:
             label: Code (kleine letters, geen spaties; moet gelijk zijn aan de keuze bij Foto's)
             type: string
           - name: titel
-            label: Titel
+            label: Titel (Nederlands)
+            type: string
+          - name: titel_en
+            label: Titel (Engels)
             type: string
           - name: tekst
-            label: Introtekst
+            label: Introtekst (Nederlands)
+            type: text
+          - name: tekst_en
+            label: Introtekst (Engels)
             type: text
           - name: omslag
             label: Omslagfoto
@@ -83,7 +92,10 @@ content:
         label: Naam op het voorblad
         type: string
       - name: ondertitel
-        label: Ondertitel
+        label: Ondertitel (Nederlands)
+        type: string
+      - name: ondertitel_en
+        label: Ondertitel (Engels)
         type: string
       - name: kolommen
         label: Foto's per rij (groot scherm)
@@ -105,7 +117,10 @@ content:
         label: Portretfoto bij Over mij
         type: image
       - name: over
-        label: Tekst over mij
+        label: Tekst over mij (Nederlands)
+        type: text
+      - name: over_en
+        label: Tekst over mij (Engels)
         type: text
       - name: email
         label: E-mailadres

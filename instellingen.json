@@ -4,10 +4,12 @@
   "kolommen": 4,
   "draaitijd": 48,
   "as": "y",
-  "portret": "/fotos/over-mij.jpg",
-  "over": "Hi, I'm So-Jen, a cybersecurity student with a passion for photography. What started as a hobby has grown into a way of seeing the world differently, and over time I've explored a range of styles I'm proud to share.\n\nEvery photo on this site was shot and edited by me. No AI was used, just me and my camera :)",
+  "portret": "/fotos/over-mij-camera.jpg",
+  "over": "Hoi, ik ben So-Jen, cybersecuritystudent met een passie voor fotografie. Wat begon als hobby is uitgegroeid tot een andere manier om naar de wereld te kijken, en inmiddels heb ik allerlei stijlen verkend waar ik trots op ben.\n\nElke foto op deze site is door mij geschoten en bewerkt. Geen AI, gewoon ik en mijn camera :)",
   "email": "sojenrenardus@gmail.com",
   "instagram": "https://www.instagram.com/sojen.renardus/",
   "vsco": "https://so-jen-renardus.vsco.site/",
-  "camera": "Sony A6100"
+  "camera": "Sony A6100",
+  "ondertitel_en": "Portfolio · photography",
+  "over_en": "Hi, I'm So-Jen, a cybersecurity student with a passion for photography. What started as a hobby has grown into a way of seeing the world differently, and over time I've explored a range of styles I'm proud to share.\n\nEvery photo on this site was shot and edited by me. No AI was used, just me and my camera :)"
 }

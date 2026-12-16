@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>So-Jen Renardus — Portfolio</title>
-<meta name="claude:search" content="Fotografieportfolio met een voorblad waarop een 3D-carrousel van highlights draait die je zelf kunt slepen, en een achtergrondgloed die meekleurt met de foto vooraan. Daaronder series, een filterbaar raster met alle foto's, een vergrootweergave met camera-instellingen, over mij en contact. Donker ontwerp met filmkorrel.">
+<meta name="claude:search" content="Tweetalig (Nederlands/Engels) fotografieportfolio met een voorblad waarop een 3D-carrousel van highlights draait die je zelf kunt slepen, en een achtergrondgloed die meekleurt met de foto vooraan. Daaronder series, een filterbaar raster met alle foto's, een vergrootweergave met camera-instellingen, over mij en contact. Donker ontwerp met filmkorrel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -31,18 +31,24 @@ nav{position:fixed;inset:0 0 auto;z-index:20;background:color-mix(in srgb,var(--
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 nav .logo{font:400 clamp(20px,3vw,28px)/1 var(--serif);text-decoration:none;white-space:nowrap}
 nav ul{display:flex;gap:clamp(12px,2.6vw,32px);list-style:none;margin:0;padding:0}
+nav ul{align-items:center}
+.lang{font:500 13px Inter,sans-serif;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:99px;padding:7px 11px;min-height:36px;cursor:pointer;white-space:nowrap}
+.lang:hover{border-color:var(--mute)}
+html[lang=nl] .lang [data-l=nl],html[lang=en] .lang [data-l=en]{color:var(--ink);font-weight:600}
 nav ul a{text-decoration:none;color:var(--mute);font-size:15px;padding:12px 0;transition:color .2s}
 nav ul a:hover{color:var(--ink)}
-@media(max-width:520px){nav .logo{font-size:17px}nav ul{gap:12px}nav ul a{font-size:13px}}
+@media(max-width:560px){nav .logo{font-size:16px}nav ul{gap:10px}nav ul a{font-size:12.5px}.lang{padding:5px 8px;font-size:11.5px;min-height:30px}}
+@media(max-width:400px){nav li:has(a[href="#contact"]){display:none}}
 </style>
 <nav>
   <div class="wrap">
     <a class="logo" href="#top" id="logo">So-Jen Renardus</a>
     <ul>
-      <li><a href="#series">Series</a></li>
-      <li><a href="#werk">Werk</a></li>
-      <li><a href="#over">Over mij</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#series" data-t="series">Series</a></li>
+      <li><a href="#werk" data-t="work">Werk</a></li>
+      <li><a href="#over" data-t="about">Over mij</a></li>
+      <li><a href="#contact" data-t="contact">Contact</a></li>
+      <li><button class="lang" id="lang" type="button"><span data-l="nl">NL</span> / <span data-l="en">EN</span></button></li>
     </ul>
   </div>
 </nav>
@@ -70,8 +76,8 @@ nav ul a:hover{color:var(--ink)}
   <h1 id="naam" aria-label="So-Jen Renardus"></h1>
   <p id="sub">Portfolio · fotografie</p>
   <div class="stage" id="stage"><div class="tilt"><div class="ring" id="ring"></div></div></div>
-  <span class="hint">Sleep om te draaien</span>
-  <a class="down" href="#series">Bekijk het werk ↓</a>
+  <span class="hint" data-t="drag">Sleep om te draaien</span>
+  <a class="down" href="#series" data-t="seeWork">Bekijk het werk ↓</a>
 </header>
 
 <style>
@@ -90,7 +96,7 @@ nav ul a:hover{color:var(--ink)}
 </style>
 <section id="series">
   <div class="wrap">
-    <div class="head"><h2>Series</h2><span>Verhalen in beelden</span></div>
+    <div class="head"><h2 data-t="series">Series</h2><span data-t="stories">Verhalen in beelden</span></div>
     <div class="sgrid" id="sgrid"></div>
   </div>
 </section>
@@ -114,10 +120,10 @@ nav ul a:hover{color:var(--ink)}
 </style>
 <section id="werk">
   <div class="wrap">
-    <div class="head"><h2>Al het werk</h2><span id="count"></span></div>
+    <div class="head"><h2 data-t="allWork">Al het werk</h2><span id="count"></span></div>
     <div class="chips" id="chips" role="group" aria-label="Filter op categorie"></div>
     <div class="grid" id="grid"></div>
-    <p class="note" id="demoNote" hidden>Voorbeeldfoto's — vervang ze door je eigen werk.</p>
+    <p class="note" id="demoNote" data-t="demo" hidden>Voorbeeldfoto's — vervang ze door je eigen werk.</p>
   </div>
 </section>
 
@@ -133,7 +139,7 @@ nav ul a:hover{color:var(--ink)}
   <div class="wrap">
     <img id="portret" alt="Portret" class="rv">
     <div class="rv">
-      <h2>Over mij</h2>
+      <h2 data-t="aboutMe">Over mij</h2>
       <div id="overTekst"></div>
     </div>
   </div>
@@ -150,7 +156,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:48px 16px 32px
 </style>
 <section id="contact">
   <div class="wrap rv">
-    <h2>Laten we iets maken</h2>
+    <h2 data-t="cta">Laten we iets maken</h2>
     <a class="mail" id="mail" href="#"></a>
     <div class="links" id="links"></div>
   </div>
@@ -175,9 +181,9 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:48px 16px 32px
 @media(max-width:640px){.cols{columns:2}}
 </style>
 <div class="sv" id="sv" role="dialog" aria-modal="true" aria-labelledby="svTitle">
-  <div class="bar"><div class="wrap"><button class="back" id="svBack">← Terug</button><span id="svCount" style="color:var(--mute);font-size:14px"></span></div></div>
+  <div class="bar"><div class="wrap"><button class="back" id="svBack" data-t="back">← Terug</button><span id="svCount" style="color:var(--mute);font-size:14px"></span></div></div>
   <div class="wrap">
-    <header><small>Serie</small><h2 id="svTitle"></h2><p id="svText"></p></header>
+    <header><small data-t="serie">Serie</small><h2 id="svTitle"></h2><p id="svText"></p></header>
     <div class="cols" id="svGrid"></div>
   </div>
 </div>
@@ -225,6 +231,22 @@ function fake(i, ratio) {
 const laad = f => fetch(f, {cache:"no-store"}).then(r => r.ok ? r.json() : null).catch(() => null);
 
 let C = STANDAARD, PHOTOS = [], SERIES = [], filter = "Alles";
+
+/* ---------- Taal (NL / EN) ---------- */
+const T = {
+  nl: {series:"Series", work:"Werk", about:"Over mij", aboutMe:"Over mij", contact:"Contact", drag:"Sleep om te draaien", seeWork:"Bekijk het werk ↓", stories:"Verhalen in beelden", allWork:"Al het werk", photo:"foto", photos:"foto's", all:"Alles", cta:"Laten we iets maken", back:"← Terug", serie:"Serie", demo:"Voorbeeldfoto's — vervang ze door je eigen werk.", rights:"Alle foto's zijn auteursrechtelijk beschermd", portraitOf:"Portret van", openSeries:"Open serie", filter:"Filter op categorie", switchTo:"Switch to English",
+        cats:{Straat:"Straat", Portret:"Portret", Lichaam:"Lichaam", Natuur:"Natuur", Reizen:"Reizen"}},
+  en: {series:"Series", work:"Work", about:"About", aboutMe:"About me", contact:"Contact", drag:"Drag to rotate", seeWork:"See the work ↓", stories:"Stories in pictures", allWork:"All work", photo:"photo", photos:"photos", all:"All", cta:"Let's make something", back:"← Back", serie:"Series", demo:"Sample photos — replace them with your own work.", rights:"All photos are protected by copyright", portraitOf:"Portrait of", openSeries:"Open series", filter:"Filter by category", switchTo:"Wissel naar Nederlands",
+        cats:{Straat:"Street", Portret:"Portrait", Lichaam:"Body", Natuur:"Nature", Reizen:"Travel"}}
+};
+let lang = (() => { try { const v = localStorage.getItem("taal"); if (v === "nl" || v === "en") return v; } catch (e) {} return /^nl/i.test(navigator.language || "") ? "nl" : "en"; })();
+const t = k => T[lang][k];
+const L = (o, k) => (lang === "en" && o && o[k + "_en"]) ? o[k + "_en"] : (o ? o[k] : "");
+const nfoto = n => n + " " + (n === 1 ? t("photo") : t("photos"));
+
+/* ---------- Kleine versies voor raster en carrousel ---------- */
+const thumb = u => /^fotos\/[^/]+$/.test(u) ? u.replace(/^fotos\//, "fotos/klein/") : u;
+const img = (u, alt, extra = "") => `<img src="${esc(thumb(u))}" data-full="${esc(u)}" onerror="if(this.src.indexOf('/klein/')>-1){this.onerror=null;this.src=this.dataset.full}" alt="${esc(alt)}" ${extra}>`;
 let view = [], cur = 0;
 
 /* ---------- Lightbox ---------- */
@@ -234,8 +256,8 @@ function exifLine(f) {
 }
 function show(k) {
   cur = (k + view.length) % view.length; const f = PHOTOS[view[cur]];
-  $("lbImg").src = f.url; $("lbImg").alt = f.titel || "";
-  $("lbCap").textContent = f.titel || ""; $("lbExif").textContent = exifLine(f);
+  $("lbImg").src = f.url; $("lbImg").alt = f.t || "";
+  $("lbCap").textContent = f.t || ""; $("lbExif").textContent = exifLine(f);
 }
 function openLb(list, i) {
   view = list; show(Math.max(0, list.indexOf(i)));
@@ -255,11 +277,11 @@ document.addEventListener("keydown", e => {
 
 /* ---------- Raster + filters ---------- */
 const shown = () => PHOTOS.map((f, i) => i).filter(i => filter === "Alles" || PHOTOS[i].categorie === filter);
-const tile = i => { const f = PHOTOS[i]; return `<button class="rv" data-i="${i}" aria-label="Open ${esc(f.titel)}"><img src="${esc(f.url)}" alt="${esc(f.titel)}" loading="lazy" decoding="async"><span>${esc(f.titel)}</span></button>`; };
+const tile = i => { const f = PHOTOS[i]; return `<button class="rv" data-i="${i}" aria-label="Open ${esc(f.t)}">${img(f.url, f.t, 'loading="lazy" decoding="async"')}<span>${esc(f.t)}</span></button>`; };
 function renderGrid() {
   const list = shown();
   $("grid").innerHTML = list.map(tile).join("");
-  $("count").textContent = list.length + (list.length === 1 ? " foto" : " foto's");
+  $("count").textContent = nfoto(list.length);
   [...$("chips").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.c === filter));
   observe($("grid"));
 }
@@ -286,7 +308,7 @@ function renderSeries() {
   $("series").hidden = !list.length;
   $("sgrid").innerHTML = list.map(s => {
     const ids = inSerie(s.slug), cover = s.omslag ? pad(s.omslag) : PHOTOS[ids[0]].url;
-    return `<button class="scard rv" data-s="${esc(s.slug)}" aria-label="Open serie ${esc(s.titel)}"><img src="${esc(cover)}" alt="" loading="lazy"><span><b>${esc(s.titel)}</b><small>${ids.length} foto's</small></span></button>`;
+    return `<button class="scard rv" data-s="${esc(s.slug)}" aria-label="${t("openSeries")} ${esc(L(s,"titel"))}">${img(cover, "", 'loading="lazy"')}<span><b>${esc(L(s,"titel"))}</b><small>${nfoto(ids.length)}</small></span></button>`;
   }).join("");
   observe($("sgrid"));
 }
@@ -294,9 +316,9 @@ $("sgrid").addEventListener("click", e => { const b = e.target.closest("[data-s]
 function openSerie(slug) {
   const s = SERIES.find(x => x.slug === slug); if (!s) return;
   const ids = inSerie(slug);
-  $("svTitle").textContent = s.titel; $("svText").textContent = s.tekst || "";
-  $("svCount").textContent = ids.length + " foto's";
-  $("svGrid").innerHTML = ids.map(i => `<button data-i="${i}" aria-label="Open ${esc(PHOTOS[i].titel)}"><img src="${esc(PHOTOS[i].url)}" alt="${esc(PHOTOS[i].titel)}" loading="lazy"></button>`).join("");
+  $("svTitle").textContent = L(s,"titel"); $("svText").textContent = L(s,"tekst") || "";
+  $("svCount").textContent = nfoto(ids.length);
+  $("svGrid").innerHTML = ids.map(i => `<button data-i="${i}" aria-label="Open ${esc(PHOTOS[i].t)}">${img(PHOTOS[i].url, PHOTOS[i].t, 'loading="lazy"')}</button>`).join("");
   $("sv").classList.add("open"); $("sv").scrollTop = 0; document.body.style.overflow = "hidden"; $("svBack").focus();
 }
 function closeSerie() { if (location.hash.startsWith("#serie-")) location.hash = "series"; }
@@ -313,7 +335,7 @@ addEventListener("hashchange", route);
 function carousel(hl) {
   const ring = $("ring"), stage = $("stage"), axisX = C.as === "x", n = hl.length;
   if (!n) { stage.hidden = true; return; }
-  ring.innerHTML = hl.map(i => `<button data-i="${i}" aria-label="Open ${esc(PHOTOS[i].titel)}"><img src="${esc(PHOTOS[i].url)}" alt="${esc(PHOTOS[i].titel)}" draggable="false"></button>`).join("");
+  ring.innerHTML = hl.map(i => `<button data-i="${i}" aria-label="Open ${esc(PHOTOS[i].t)}">${img(PHOTOS[i].url, PHOTOS[i].t, 'draggable="false"')}</button>`).join("");
   const step = 360 / n, auto = 360 / (C.draaitijd || 48), cards = [...ring.children], colors = [];
   let angle = 0, vel = 0, drag = false, moved = 0, lx = 0, last = performance.now(), hover = false, front = -1;
   const layout = () => {
@@ -385,24 +407,41 @@ function render(cfg, data, ser) {
   $("naam").innerHTML = parts.map(p => `<span class="ln">${[...p].map(ch => `<span class="l" style="--i:${n++}">${esc(ch)}</span>`).join("")}</span>`).join("");
   $("naam").setAttribute("aria-label", naam);
   $("logo").textContent = naam; document.title = naam + " — Portfolio";
-  $("sub").textContent = C.ondertitel;
-  $("overTekst").innerHTML = String(C.over).split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join("");
-  $("portret").src = C.portret ? pad(C.portret) : fake(5, "4/5"); $("portret").alt = "Portret van " + naam;
+  $("portret").src = C.portret ? pad(C.portret) : fake(5, "4/5");
   $("mail").textContent = C.email; $("mail").href = "mailto:" + C.email; $("mail").hidden = !C.email;
-  $("links").innerHTML = [["VSCO", C.vsco], ["Instagram", C.instagram]].filter(l => l[1]).map(([t, u]) => `<a href="${esc(u)}">${t}</a>`).join("");
-  $("foot").textContent = `© ${new Date().getFullYear()} ${naam} · Alle foto's zijn auteursrechtelijk beschermd`;
-
-  const present = CATS.filter(c => PHOTOS.some(f => f.categorie === c));
-  $("chips").hidden = present.length < 2;
-  $("chips").innerHTML = ["Alles", ...present].map(c => `<button data-c="${c}" aria-pressed="false">${c}</button>`).join("");
+  $("links").innerHTML = [["VSCO", C.vsco], ["Instagram", C.instagram]].filter(l => l[1]).map(([x, u]) => `<a href="${esc(u)}">${x}</a>`).join("");
   $("grid").style.setProperty("--cols", C.kolommen || 4);
-  renderGrid(); renderSeries();
+  applyLang();
 
   let hl = PHOTOS.map((f, i) => i).filter(i => PHOTOS[i].highlight);
   if (hl.length < 3) hl = PHOTOS.map((f, i) => i).slice(0, 8);
   carousel(hl);
   route();
 }
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
+  $("lang").setAttribute("aria-label", t("switchTo")); $("chips").setAttribute("aria-label", t("filter"));
+  PHOTOS.forEach(f => f.t = L(f, "titel") || f.titel || "");
+  const naam = String(C.naam).trim();
+  $("sub").textContent = L(C, "ondertitel");
+  $("overTekst").innerHTML = String(L(C, "over") || "").split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join("");
+  $("portret").alt = t("portraitOf") + " " + naam;
+  $("foot").textContent = `© ${new Date().getFullYear()} ${naam} · ${t("rights")}`;
+  const present = CATS.filter(c => PHOTOS.some(f => f.categorie === c));
+  $("chips").hidden = present.length < 2;
+  $("chips").innerHTML = ["Alles", ...present].map(c => `<button data-c="${c}" aria-pressed="false">${esc(c === "Alles" ? t("all") : T[lang].cats[c] || c)}</button>`).join("");
+  renderGrid(); renderSeries();
+  document.querySelectorAll("#ring [data-i]").forEach(b => { const f = PHOTOS[+b.dataset.i]; b.setAttribute("aria-label", "Open " + f.t); b.querySelector("img").alt = f.t; });
+  if ($("sv").classList.contains("open")) route();
+  if ($("lb").classList.contains("open")) show(cur);
+}
+$("lang").addEventListener("click", () => {
+  lang = lang === "nl" ? "en" : "nl";
+  try { localStorage.setItem("taal", lang); } catch (e) {}
+  applyLang();
+});
 
 const RESERVE_FOTOS = {fotos: ["Avondlicht","Wachten op de tram","Markt","Zuidkust","Portret","Grachten","Mist","Duinpad"].map((t, i) => ({titel:t, highlight:i % 2 === 0, categorie:CATS[i % 5]}))};
 Promise.all([laad("instellingen.json"), laad("fotos.json"), laad("series.json")])

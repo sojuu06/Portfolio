@@ -4,25 +4,33 @@
       "slug": "in-beweging",
       "titel": "In beweging",
       "tekst": "Lange sluitertijden in de stad. Mensen worden schimmen, treinen worden lijnen, en wie stilstaat valt ineens op.",
-      "omslag": "/fotos/centraal-station.jpg"
+      "omslag": "/fotos/centraal-station.jpg",
+      "titel_en": "In motion",
+      "tekst_en": "Long exposures in the city. People become shadows, trains become lines, and whoever stands still suddenly stands out."
     },
     {
       "slug": "lichaam",
       "titel": "Lichaam",
       "tekst": "Studies van licht op huid. Geen gezichten, alleen vorm, schaduw en textuur.",
-      "omslag": "/fotos/DSC02880.jpg"
+      "omslag": "/fotos/DSC02880.jpg",
+      "titel_en": "Body",
+      "tekst_en": "Studies of light on skin. No faces, just shape, shadow and texture."
     },
     {
       "slug": "zwitserland",
       "titel": "Zwitserland",
       "tekst": "Bergen, meren en koeien in het ochtendlicht. Een reis waarin alles groter is dan jezelf.",
-      "omslag": "/fotos/bergmeer.jpg"
+      "omslag": "/fotos/bergmeer.jpg",
+      "titel_en": "Switzerland",
+      "tekst_en": "Mountains, lakes and cows in the morning light. A trip where everything is bigger than you."
     },
     {
       "slug": "portugal",
       "titel": "Portugal",
       "tekst": "Warm licht, zee en straatleven langs de kust. Muzikanten, vuurtorens en zonsondergangen boven de Taag.",
-      "omslag": "/fotos/zonsondergang-brug.jpg"
+      "omslag": "/fotos/zonsondergang-brug.jpg",
+      "titel_en": "Portugal",
+      "tekst_en": "Warm light, sea and street life along the coast. Musicians, lighthouses and sunsets over the Tagus."
     }
   ]
 }

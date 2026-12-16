@@ -3,6 +3,7 @@
     {
       "foto": "/fotos/DSC02880.jpg",
       "titel": "Boog",
+      "titel_en": "Arch",
       "highlight": true,
       "categorie": "Lichaam",
       "serie": "lichaam",
@@ -14,6 +15,7 @@
     {
       "foto": "/fotos/centraal-station.jpg",
       "titel": "Centraal Station",
+      "titel_en": "Central Station",
       "highlight": true,
       "categorie": "Straat",
       "serie": "in-beweging",
@@ -25,6 +27,7 @@
     {
       "foto": "/fotos/bergmeer.jpg",
       "titel": "Bergmeer",
+      "titel_en": "Mountain lake",
       "highlight": true,
       "categorie": "Natuur",
       "serie": "zwitserland",
@@ -36,6 +39,7 @@
     {
       "foto": "/fotos/twee-mannen.jpg",
       "titel": "Twee mannen op het zebrapad",
+      "titel_en": "Two men on the crossing",
       "highlight": true,
       "categorie": "Straat",
       "serie": "in-beweging",
@@ -47,6 +51,7 @@
     {
       "foto": "/fotos/stilstaan.jpg",
       "titel": "Stilstaan in de stad",
+      "titel_en": "Standing still in the city",
       "highlight": true,
       "categorie": "Straat",
       "serie": "in-beweging",
@@ -58,6 +63,7 @@
     {
       "foto": "/fotos/snelweg-nacht.jpg",
       "titel": "Lichtsporen op de snelweg",
+      "titel_en": "Light trails on the highway",
       "highlight": true,
       "categorie": "Straat",
       "serie": "in-beweging",
@@ -69,6 +75,7 @@
     {
       "foto": "/fotos/lichaam-druppels.jpg",
       "titel": "Druppels",
+      "titel_en": "Droplets",
       "highlight": true,
       "categorie": "Lichaam",
       "serie": "lichaam",
@@ -80,6 +87,7 @@
     {
       "foto": "/fotos/koe.jpg",
       "titel": "Grazen",
+      "titel_en": "Grazing",
       "highlight": true,
       "categorie": "Natuur",
       "serie": "zwitserland",
@@ -91,6 +99,7 @@
     {
       "foto": "/fotos/portret-3.jpg",
       "titel": "Portret III",
+      "titel_en": "Portrait III",
       "highlight": true,
       "categorie": "Portret",
       "serie": "",
@@ -102,6 +111,7 @@
     {
       "foto": "/fotos/uitstappen.jpg",
       "titel": "Uitstappen",
+      "titel_en": "Stepping off",
       "highlight": true,
       "categorie": "Straat",
       "serie": "in-beweging",
@@ -113,6 +123,7 @@
     {
       "foto": "/fotos/rust-in-de-bergen.jpg",
       "titel": "Rust in de bergen",
+      "titel_en": "Rest in the mountains",
       "highlight": true,
       "categorie": "Natuur",
       "serie": "zwitserland",
@@ -124,6 +135,7 @@
     {
       "foto": "/fotos/iedereen-op-telefoon.jpg",
       "titel": "Iedereen op de telefoon",
+      "titel_en": "Everyone on their phone",
       "highlight": false,
       "categorie": "Straat",
       "serie": "in-beweging",
@@ -135,6 +147,7 @@
     {
       "foto": "/fotos/trap.jpg",
       "titel": "Spitsuur op de trap",
+      "titel_en": "Rush hour on the stairs",
       "highlight": false,
       "categorie": "Straat",
       "serie": "in-beweging",
@@ -146,6 +159,7 @@
     {
       "foto": "/fotos/zebrapad.jpg",
       "titel": "Wachten bij het zebrapad",
+      "titel_en": "Waiting at the crossing",
       "highlight": false,
       "categorie": "Straat",
       "serie": "in-beweging",
@@ -157,6 +171,7 @@
     {
       "foto": "/fotos/fietser.jpg",
       "titel": "Fietser in beweging",
+      "titel_en": "Cyclist in motion",
       "highlight": false,
       "categorie": "Straat",
       "serie": "in-beweging",
@@ -168,6 +183,7 @@
     {
       "foto": "/fotos/metro.jpg",
       "titel": "Rennend naar de metro",
+      "titel_en": "Running for the metro",
       "highlight": false,
       "categorie": "Straat",
       "serie": "in-beweging",
@@ -179,6 +195,7 @@
     {
       "foto": "/fotos/e-bike.jpg",
       "titel": "Door de stad",
+      "titel_en": "Through the city",
       "highlight": false,
       "categorie": "Straat",
       "serie": "in-beweging",
@@ -190,6 +207,7 @@
     {
       "foto": "/fotos/koffer.jpg",
       "titel": "Vertrek",
+      "titel_en": "Departure",
       "highlight": false,
       "categorie": "Straat",
       "serie": "in-beweging",
@@ -201,6 +219,7 @@
     {
       "foto": "/fotos/tankstation.jpg",
       "titel": "Tankstation",
+      "titel_en": "Gas station",
       "highlight": false,
       "categorie": "Portret",
       "serie": "",
@@ -212,6 +231,7 @@
     {
       "foto": "/fotos/muurschildering.jpg",
       "titel": "Muurschildering",
+      "titel_en": "Mural",
       "highlight": false,
       "categorie": "Portret",
       "serie": "",
@@ -223,6 +243,7 @@
     {
       "foto": "/fotos/graffiti.jpg",
       "titel": "Graffiti",
+      "titel_en": "Graffiti",
       "highlight": false,
       "categorie": "Portret",
       "serie": "",
@@ -234,6 +255,7 @@
     {
       "foto": "/fotos/portret-1.jpg",
       "titel": "Portret I",
+      "titel_en": "Portrait I",
       "highlight": false,
       "categorie": "Portret",
       "serie": "",
@@ -245,6 +267,7 @@
     {
       "foto": "/fotos/portret-2.jpg",
       "titel": "Portret II",
+      "titel_en": "Portrait II",
       "highlight": false,
       "categorie": "Portret",
       "serie": "",
@@ -256,6 +279,7 @@
     {
       "foto": "/fotos/lichaam-nek.jpg",
       "titel": "Nek en schouder",
+      "titel_en": "Neck and shoulder",
       "highlight": false,
       "categorie": "Lichaam",
       "serie": "lichaam",
@@ -267,6 +291,7 @@
     {
       "foto": "/fotos/lichaam-rug.jpg",
       "titel": "Rug",
+      "titel_en": "Back",
       "highlight": false,
       "categorie": "Lichaam",
       "serie": "lichaam",
@@ -278,6 +303,7 @@
     {
       "foto": "/fotos/lichaam-schouder.jpg",
       "titel": "Schouderlijn",
+      "titel_en": "Shoulder line",
       "highlight": false,
       "categorie": "Lichaam",
       "serie": "lichaam",
@@ -289,6 +315,7 @@
     {
       "foto": "/fotos/lichaam-schaduw.jpg",
       "titel": "In de schaduw",
+      "titel_en": "In the shadow",
       "highlight": false,
       "categorie": "Lichaam",
       "serie": "lichaam",
@@ -300,6 +327,7 @@
     {
       "foto": "/fotos/koeien-bergwand.jpg",
       "titel": "Koeien onder de bergwand",
+      "titel_en": "Cows below the cliff",
       "highlight": false,
       "categorie": "Natuur",
       "serie": "zwitserland",
@@ -311,6 +339,7 @@
     {
       "foto": "/fotos/chalet.jpg",
       "titel": "Chalet",
+      "titel_en": "Chalet",
       "highlight": false,
       "categorie": "Natuur",
       "serie": "zwitserland",
@@ -322,6 +351,7 @@
     {
       "foto": "/fotos/snelweg-zonsondergang.jpg",
       "titel": "Avondspits",
+      "titel_en": "Evening rush",
       "highlight": false,
       "categorie": "Straat",
       "serie": "in-beweging",
@@ -333,6 +363,7 @@
     {
       "foto": "/fotos/tram-den-haag.jpg",
       "titel": "Tram tussen de torens",
+      "titel_en": "Tram between the towers",
       "highlight": false,
       "categorie": "Straat",
       "serie": "",
@@ -344,6 +375,7 @@
     {
       "foto": "/fotos/hond-aan-boord.jpg",
       "titel": "Hond aan boord",
+      "titel_en": "Dog on board",
       "highlight": false,
       "categorie": "Reizen",
       "serie": "",
@@ -355,6 +387,7 @@
     {
       "foto": "/fotos/vuurtoren.jpg",
       "titel": "Vuurtoren",
+      "titel_en": "Lighthouse",
       "highlight": false,
       "categorie": "Reizen",
       "serie": "portugal",
@@ -366,6 +399,7 @@
     {
       "foto": "/fotos/toren.jpg",
       "titel": "Toren",
+      "titel_en": "Tower",
       "highlight": false,
       "categorie": "Reizen",
       "serie": "portugal",
@@ -377,6 +411,7 @@
     {
       "foto": "/fotos/witte-muur.jpg",
       "titel": "Witte muur",
+      "titel_en": "White wall",
       "highlight": false,
       "categorie": "Reizen",
       "serie": "portugal",
@@ -388,6 +423,7 @@
     {
       "foto": "/fotos/terras-onder-de-plataan.jpg",
       "titel": "Terras onder de plataan",
+      "titel_en": "Terrace under the plane tree",
       "highlight": false,
       "categorie": "Reizen",
       "serie": "portugal",
@@ -399,6 +435,7 @@
     {
       "foto": "/fotos/ananaskar.jpg",
       "titel": "Ananaskar",
+      "titel_en": "Pineapple cart",
       "highlight": false,
       "categorie": "Reizen",
       "serie": "portugal",
@@ -410,6 +447,7 @@
     {
       "foto": "/fotos/kustweg.jpg",
       "titel": "Kustweg",
+      "titel_en": "Coastal road",
       "highlight": false,
       "categorie": "Reizen",
       "serie": "portugal",
@@ -421,6 +459,7 @@
     {
       "foto": "/fotos/klif.jpg",
       "titel": "Klif aan zee",
+      "titel_en": "Cliff by the sea",
       "highlight": false,
       "categorie": "Reizen",
       "serie": "portugal",
@@ -432,6 +471,7 @@
     {
       "foto": "/fotos/muzikant-aan-zee.jpg",
       "titel": "Muzikant aan zee",
+      "titel_en": "Musician by the sea",
       "highlight": false,
       "categorie": "Reizen",
       "serie": "portugal",
@@ -443,6 +483,7 @@
     {
       "foto": "/fotos/kus-aan-zee.jpg",
       "titel": "Kus aan zee",
+      "titel_en": "Kiss by the sea",
       "highlight": false,
       "categorie": "Portret",
       "serie": "portugal",
@@ -454,6 +495,7 @@
     {
       "foto": "/fotos/cristo-rei.jpg",
       "titel": "Cristo Rei",
+      "titel_en": "Cristo Rei",
       "highlight": false,
       "categorie": "Reizen",
       "serie": "portugal",
@@ -465,6 +507,7 @@
     {
       "foto": "/fotos/zonsondergang-brug.jpg",
       "titel": "Zonsondergang bij de brug",
+      "titel_en": "Sunset by the bridge",
       "highlight": false,
       "categorie": "Reizen",
       "serie": "portugal",
@@ -476,6 +519,7 @@
     {
       "foto": "/fotos/ijskar.jpg",
       "titel": "IJskar",
+      "titel_en": "Ice cream cart",
       "highlight": false,
       "categorie": "Reizen",
       "serie": "portugal",
@@ -487,6 +531,7 @@
     {
       "foto": "/fotos/gitarist-plein.jpg",
       "titel": "Gitarist op het plein",
+      "titel_en": "Guitarist on the square",
       "highlight": false,
       "categorie": "Reizen",
       "serie": "portugal",
@@ -498,6 +543,7 @@
     {
       "foto": "/fotos/steeg.jpg",
       "titel": "Schaduw in de steeg",
+      "titel_en": "Shadow in the alley",
       "highlight": false,
       "categorie": "Reizen",
       "serie": "portugal",
@@ -509,6 +555,7 @@
     {
       "foto": "/fotos/meeuw.jpg",
       "titel": "Meeuw boven de gevel",
+      "titel_en": "Gull above the facade",
       "highlight": false,
       "categorie": "Reizen",
       "serie": "portugal",
@@ -520,6 +567,7 @@
     {
       "foto": "/fotos/jachthaven.jpg",
       "titel": "Jachthaven",
+      "titel_en": "Marina",
       "highlight": false,
       "categorie": "Reizen",
       "serie": "portugal",
@@ -531,6 +579,7 @@
     {
       "foto": "/fotos/wit-huis.jpg",
       "titel": "Wit huis",
+      "titel_en": "White house",
       "highlight": false,
       "categorie": "Reizen",
       "serie": "portugal",
@@ -542,6 +591,7 @@
     {
       "foto": "/fotos/aan-het-water.jpg",
       "titel": "Aan het water",
+      "titel_en": "By the water",
       "highlight": false,
       "categorie": "Portret",
       "serie": "portugal",
@@ -553,6 +603,7 @@
     {
       "foto": "/fotos/rond-plein.jpg",
       "titel": "Rond plein",
+      "titel_en": "Round square",
       "highlight": false,
       "categorie": "Reizen",
       "serie": "portugal",
