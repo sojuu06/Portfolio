@@ -121,6 +121,8 @@ nav ul a:hover{color:var(--ink)}
 .vm .frame{width:min(100%,calc((100vh - 140px)*16/9));aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden}
 .vm iframe{width:100%;height:100%;border:0;display:block}
 .vm button{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:1px solid #fff3;background:#0006;color:#fff;font-size:22px;cursor:pointer}
+.vm .vyt{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--mute);font-size:13px;text-decoration:none}
+.vm .vyt:hover{color:var(--acc)}
 .vm button:hover{border-color:var(--acc);color:var(--acc)}
 </style>
 <section id="video" hidden>
@@ -131,6 +133,7 @@ nav ul a:hover{color:var(--ink)}
 </section>
 <figure class="vm" id="vm" role="dialog" aria-modal="true" aria-label="Video">
   <div class="frame" id="vframe"></div>
+  <a class="vyt" id="vyt" href="#" target="_blank" rel="noopener" data-t="onYt">Bekijk op YouTube ↗</a>
   <button id="vmX" aria-label="Sluiten">×</button>
 </figure>
 
@@ -267,9 +270,9 @@ let C = STANDAARD, PHOTOS = [], SERIES = [], VIDEOS = [], filter = "Alles";
 
 /* ---------- Taal (NL / EN) ---------- */
 const T = {
-  nl: {video:"Video", films:"Bewegend beeld", series:"Series", work:"Werk", about:"Over mij", aboutMe:"Over mij", contact:"Contact", drag:"Sleep om te draaien", seeWork:"Bekijk het werk ↓", stories:"Verhalen in beelden", allWork:"Al het werk", photo:"foto", photos:"foto's", all:"Alles", cta:"Laten we iets maken", back:"← Terug", serie:"Serie", demo:"Voorbeeldfoto's — vervang ze door je eigen werk.", rights:"Alle foto's zijn auteursrechtelijk beschermd", portraitOf:"Portret van", openSeries:"Open serie", filter:"Filter op categorie", switchTo:"Switch to English",
+  nl: {onYt:"Bekijk op YouTube ↗", video:"Video", films:"Bewegend beeld", series:"Series", work:"Werk", about:"Over mij", aboutMe:"Over mij", contact:"Contact", drag:"Sleep om te draaien", seeWork:"Bekijk het werk ↓", stories:"Verhalen in beelden", allWork:"Al het werk", photo:"foto", photos:"foto's", all:"Alles", cta:"Laten we iets maken", back:"← Terug", serie:"Serie", demo:"Voorbeeldfoto's — vervang ze door je eigen werk.", rights:"Alle foto's zijn auteursrechtelijk beschermd", portraitOf:"Portret van", openSeries:"Open serie", filter:"Filter op categorie", switchTo:"Switch to English",
         cats:{Straat:"Straat", Portret:"Portret", Lichaam:"Lichaam", Natuur:"Natuur", Reizen:"Reizen"}},
-  en: {video:"Video", films:"Moving image", series:"Series", work:"Work", about:"About", aboutMe:"About me", contact:"Contact", drag:"Drag to rotate", seeWork:"See the work ↓", stories:"Stories in pictures", allWork:"All work", photo:"photo", photos:"photos", all:"All", cta:"Let's make something", back:"← Back", serie:"Series", demo:"Sample photos — replace them with your own work.", rights:"All photos are protected by copyright", portraitOf:"Portrait of", openSeries:"Open series", filter:"Filter by category", switchTo:"Wissel naar Nederlands",
+  en: {onYt:"Watch on YouTube ↗", video:"Video", films:"Moving image", series:"Series", work:"Work", about:"About", aboutMe:"About me", contact:"Contact", drag:"Drag to rotate", seeWork:"See the work ↓", stories:"Stories in pictures", allWork:"All work", photo:"photo", photos:"photos", all:"All", cta:"Let's make something", back:"← Back", serie:"Series", demo:"Sample photos — replace them with your own work.", rights:"All photos are protected by copyright", portraitOf:"Portrait of", openSeries:"Open series", filter:"Filter by category", switchTo:"Wissel naar Nederlands",
         cats:{Straat:"Street", Portret:"Portrait", Lichaam:"Body", Natuur:"Nature", Reizen:"Travel"}}
 };
 let lang = (() => { try { const v = localStorage.getItem("taal"); if (v === "nl" || v === "en") return v; } catch (e) {} return /^nl/i.test(navigator.language || "") ? "nl" : "en"; })();
@@ -463,7 +466,8 @@ function renderVideos() {
 }
 $("vgrid").addEventListener("click", e => {
   const b = e.target.closest("[data-v]"); if (!b) return;
-  $("vframe").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${esc(b.querySelector("b").textContent)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  $("vframe").innerHTML = `<iframe src="https://www.youtube.com/embed/${b.dataset.v}?autoplay=1&rel=0&playsinline=1&origin=${encodeURIComponent(location.origin)}" title="${esc(b.querySelector("b").textContent)}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  $("vyt").href = "https://www.youtube.com/watch?v=" + b.dataset.v;
   $("vm").classList.add("open"); document.body.style.overflow = "hidden"; $("vmX").focus();
 });
 const closeVm = () => { $("vm").classList.remove("open"); $("vframe").innerHTML = ""; document.body.style.overflow = ""; };
